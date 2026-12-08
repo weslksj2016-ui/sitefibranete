@@ -751,5 +751,130 @@ html{scroll-padding-top:100px}.topbar{background:#11253f}.topbar .icon{color:#ff
  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;if(inView)refresh();syncAuto();},{threshold:.12});io.observe(document.getElementById('instagram'));}else{inView=true;refresh();}syncAuto();
 })();
 </script>
+  <!-- INICIO DO MODO NATAL FIBRANET -->
+<style>
+#fibranet-natal {
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  overflow: hidden;
+  pointer-events: none !important;
+  user-select: none;
+}
+#fibranet-natal * { pointer-events: none !important; }
+#fibranet-natal .fn-neve {
+  position: absolute;
+  top: -24px;
+  left: var(--x);
+  color: white;
+  font-size: var(--size);
+  line-height: 1;
+  text-shadow: 0 0 2px #728ca6, 0 0 7px #b9ddff;
+  animation: fn-cair var(--tempo) linear var(--atraso) infinite;
+}
+@keyframes fn-cair {
+  0% { transform: translate3d(0,-10px,0) rotate(0deg); opacity: 0; }
+  8% { opacity: .8; }
+  85% { opacity: .8; }
+  100% { transform: translate3d(var(--vento),calc(100vh + 48px),0) rotate(300deg); opacity: 0; }
+}
+#fibranet-natal .fn-luzes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  height: 15px;
+  border-top: 2px solid #244b39;
+}
+#fibranet-natal .fn-lampada {
+  position: relative;
+  width: 9px;
+  height: 12px;
+  border-radius: 40% 40% 55% 55%;
+  background: var(--cor);
+  box-shadow: 0 0 9px var(--cor), 0 0 15px var(--cor);
+  animation: fn-piscar 1.8s ease-in-out var(--delay) infinite alternate;
+}
+#fibranet-natal .fn-lampada::before {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 3px;
+  top: -2px;
+  left: 1px;
+  background: #344638;
+  border-radius: 2px;
+}
+@keyframes fn-piscar { 0% { opacity: .45; } 100% { opacity: 1; } }
+#fibranet-natal .fn-enfeite {
+  position: absolute;
+  top: 23px;
+  font-size: 26px;
+  line-height: 1.2;
+  filter: drop-shadow(0 0 6px #ffcf6c88);
+  animation: fn-balanco 3.5s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+#fibranet-natal .fn-esquerda { left: 5px; }
+#fibranet-natal .fn-direita { right: 5px; animation-delay: -1.5s; }
+@keyframes fn-balanco { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+#fibranet-natal.fn-pausado * { animation-play-state: paused !important; }
+@media (max-width: 768px) {
+  #fibranet-natal .fn-neve:nth-child(n+17) { display: none; }
+  #fibranet-natal .fn-lampada:nth-child(even) { display: none; }
+  #fibranet-natal .fn-lampada { width: 7px; height: 9px; }
+  #fibranet-natal .fn-lampada::before { width: 5px; }
+  #fibranet-natal .fn-enfeite { font-size: 17px; top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #fibranet-natal * { animation: none !important; }
+  #fibranet-natal .fn-neve { display: none; }
+}
+</style>
+<script>
+(function () {
+  if (document.getElementById('fibranet-natal')) return;
+  const natal = document.createElement('div');
+  natal.id = 'fibranet-natal';
+  natal.setAttribute('aria-hidden', 'true');
+  const neve = document.createElement('div');
+  for (let i = 0; i < 36; i++) {
+    const floco = document.createElement('span');
+    floco.className = 'fn-neve';
+    floco.textContent = ['❄','❅','❆','•'][i % 4];
+    floco.style.setProperty('--x', Math.random()*100 + '%');
+    floco.style.setProperty('--size', (8 + Math.random()*12) + 'px');
+    floco.style.setProperty('--tempo', (9 + Math.random()*10) + 's');
+    floco.style.setProperty('--atraso', (-Math.random()*19) + 's');
+    floco.style.setProperty('--vento', (Math.random()*100-50) + 'px');
+    neve.appendChild(floco);
+  }
+  natal.appendChild(neve);
+  const luzes = document.createElement('div');
+  luzes.className = 'fn-luzes';
+  const cores = ['#ff4646','#43ed85','#42b6ff','#ffcb44','#ff8c24'];
+  for (let i = 0; i < 40; i++) {
+    const lampada = document.createElement('span');
+    lampada.className = 'fn-lampada';
+    lampada.style.setProperty('--cor', cores[i % cores.length]);
+    lampada.style.setProperty('--delay', (-i*.23) + 's');
+    luzes.appendChild(lampada);
+  }
+  natal.appendChild(luzes);
+  for (const [lado, texto] of [['esquerda','🎄'],['direita','🔔🎁']]) {
+    const enfeite = document.createElement('span');
+    enfeite.className = 'fn-enfeite fn-' + lado;
+    enfeite.textContent = texto;
+    natal.appendChild(enfeite);
+  }
+  document.body.appendChild(natal);
+  function atualizar() { natal.classList.toggle('fn-pausado', document.hidden); }
+  document.addEventListener('visibilitychange', atualizar);
+  atualizar();
+})();
+</script>
+<!-- FIM DO MODO NATAL FIBRANET -->
 </body>
 </html>
