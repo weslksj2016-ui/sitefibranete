@@ -751,411 +751,186 @@ html{scroll-padding-top:100px}.topbar{background:#11253f}.topbar .icon{color:#ff
  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;if(inView)refresh();syncAuto();},{threshold:.12});io.observe(document.getElementById('instagram'));}else{inView=true;refresh();}syncAuto();
 })();
 </script>
-  <!-- INICIO DO MODO NATAL FIBRANET V2 -->
-<style>
-  .fibraNoel-overlay,
-  .fibraNoel-overlay * {
-    box-sizing: border-box;
-    pointer-events: none !important;
-    user-select: none;
-  }
-
-  .fibraNoel-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9998;
-    overflow: hidden;
-  }
-
-  .fibraNoel-snow-layer,
-  .fibraNoel-decor-layer,
-  .fibraNoel-topbar-layer,
-  .fibraNoel-santa-layer {
-    position: absolute;
-    inset: 0;
-  }
-
-  /* TOPO NATALINO */
-  .fibraNoel-topbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 9999;
-    pointer-events: none;
-  }
-
-  .fibraNoel-topbar::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 10px;
-    background: linear-gradient(90deg, #ff7b00, #ffd24d, #0ea5ff, #37d67a, #ff4d6d, #ff7b00);
-    box-shadow: 0 0 12px rgba(255,160,64,.55);
-  }
-
-  .fibraNoel-garland {
-    position: relative;
-    width: 100%;
-    height: 34px;
-    margin-top: 4px;
-  }
-
-  .fibraNoel-wire {
-    position: absolute;
-    left: -2%;
-    width: 104%;
-    height: 70px;
-    border-bottom: 3px solid rgba(30, 60, 95, 0.75);
-    border-radius: 0 0 50% 50%;
-    top: -36px;
-  }
-
-  .fibraNoel-lights {
-    display: flex;
-    justify-content: space-evenly;
-    align-items: flex-start;
-    gap: 4px;
-    padding: 0 8px;
-    position: relative;
-    top: 2px;
-  }
-
-  .fibraNoel-bulb-wrap {
-    position: relative;
-    width: 18px;
-    height: 28px;
-  }
-
-  .fibraNoel-bulb-wrap::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 8px;
-    height: 7px;
-    border-radius: 3px;
-    background: #24503b;
-    box-shadow: 0 1px 2px rgba(0,0,0,.25);
-  }
-
-  .fibraNoel-bulb {
-    position: absolute;
-    top: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 14px;
-    height: 18px;
-    border-radius: 50% 50% 45% 45%;
-    opacity: .95;
-    animation: fibraNoelBlink 1.8s infinite alternate ease-in-out;
-  }
-
-  .fibraNoel-bulb.red { background: #ff4d5e; box-shadow: 0 0 10px #ff4d5e, 0 0 20px #ff4d5e; animation-delay: .1s; }
-  .fibraNoel-bulb.yellow { background: #ffd34d; box-shadow: 0 0 10px #ffd34d, 0 0 20px #ffd34d; animation-delay: .4s; }
-  .fibraNoel-bulb.blue { background: #35b8ff; box-shadow: 0 0 10px #35b8ff, 0 0 20px #35b8ff; animation-delay: .7s; }
-  .fibraNoel-bulb.green { background: #42db86; box-shadow: 0 0 10px #42db86, 0 0 20px #42db86; animation-delay: 1s; }
-  .fibraNoel-bulb.orange { background: #ff8e2b; box-shadow: 0 0 10px #ff8e2b, 0 0 20px #ff8e2b; animation-delay: 1.3s; }
-
-  @keyframes fibraNoelBlink {
-    0% { opacity: .35; transform: translateX(-50%) scale(.88); filter: brightness(.85); }
-    100% { opacity: 1; transform: translateX(-50%) scale(1.06); filter: brightness(1.15); }
-  }
-
-  /* NEVE */
-  .fibraNoel-snowflake {
-    position: absolute;
-    top: -30px;
-    color: rgba(255,255,255,.95);
-    text-shadow: 0 0 10px rgba(255,255,255,.8);
-    animation-name: fibraNoelFall;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-  }
-
-  @keyframes fibraNoelFall {
-    0% {
-      transform: translate3d(0, -20px, 0) rotate(0deg);
-      opacity: 0;
-    }
-    10% { opacity: .9; }
-    100% {
-      transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(360deg);
-      opacity: .88;
-    }
-  }
-
-  /* ENFEITES LATERAIS */
-  .fibraNoel-corner {
-    position: fixed;
-    width: 130px;
-    height: 130px;
-    z-index: 9999;
-    opacity: .95;
-  }
-
-  .fibraNoel-corner svg { width: 100%; height: 100%; filter: drop-shadow(0 8px 18px rgba(0,0,0,.2)); }
-  .fibraNoel-corner.tl { top: 24px; left: 8px; }
-  .fibraNoel-corner.tr { top: 24px; right: 8px; transform: scaleX(-1); }
-
-  .fibraNoel-bauble {
-    position: fixed;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    box-shadow: inset -6px -8px 12px rgba(0,0,0,.18), 0 0 16px rgba(255,255,255,.18);
-    z-index: 9999;
-  }
-  .fibraNoel-bauble::before {
-    content: "";
-    position: absolute;
-    top: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 10px;
-    height: 9px;
-    border-radius: 4px 4px 2px 2px;
-    background: #d1a33c;
-  }
-  .fibraNoel-bauble::after {
-    content: "";
-    position: absolute;
-    top: -18px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 2px;
-    height: 14px;
-    background: rgba(255,255,255,.5);
-  }
-  .fibraNoel-bauble.red { right: 26px; top: 128px; background: radial-gradient(circle at 30% 30%, #ffadb7, #d9173d 70%); }
-  .fibraNoel-bauble.gold { left: 26px; top: 128px; background: radial-gradient(circle at 30% 30%, #fff0a6, #ffae00 70%); }
-
-  /* PAPAI NOEL */
-  .fibraNoel-santa {
-    position: fixed;
-    right: 14px;
-    bottom: 18px;
-    z-index: 9999;
-    width: 132px;
-    max-width: 24vw;
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,.22));
-    animation: fibraNoelSantaFloat 3.5s ease-in-out infinite;
-    opacity: .98;
-  }
-
-  .fibraNoel-santa svg { width: 100%; height: auto; }
-
-  @keyframes fibraNoelSantaFloat {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-
-  .fibraNoel-sleigh {
-    position: fixed;
-    top: 72px;
-    left: -220px;
-    width: 180px;
-    z-index: 9999;
-    opacity: .85;
-    animation: fibraNoelFly 22s linear infinite;
-    filter: drop-shadow(0 6px 14px rgba(0,0,0,.18));
-  }
-
-  @keyframes fibraNoelFly {
-    0% { transform: translateX(0) translateY(0); }
-    50% { transform: translateX(calc(55vw)) translateY(-6px); }
-    100% { transform: translateX(calc(115vw)) translateY(4px); }
-  }
-
-  /* BRILHOS */
-  .fibraNoel-star {
-    position: absolute;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: rgba(255,255,255,.95);
-    box-shadow: 0 0 10px rgba(255,255,255,.9), 0 0 18px rgba(255,210,120,.6);
-    animation: fibraNoelSparkle 2.2s infinite ease-in-out;
-  }
-  @keyframes fibraNoelSparkle {
-    0%,100% { transform: scale(.55); opacity: .25; }
-    50% { transform: scale(1.35); opacity: 1; }
-  }
-
-  /* SEGURANÇA PARA NÃO ATRAPALHAR O SITE */
-  .fibraNoel-overlay,
-  .fibraNoel-topbar,
-  .fibraNoel-santa,
-  .fibraNoel-sleigh,
-  .fibraNoel-corner,
-  .fibraNoel-bauble {
-    pointer-events: none !important;
-  }
-
-  @media (max-width: 900px) {
-    .fibraNoel-corner { width: 95px; height: 95px; }
-    .fibraNoel-sleigh { width: 120px; top: 64px; }
-    .fibraNoel-santa { width: 92px; bottom: 86px; }
-  }
-
-  @media (max-width: 640px) {
-    .fibraNoel-garland { height: 28px; }
-    .fibraNoel-bulb-wrap { width: 15px; height: 24px; }
-    .fibraNoel-bulb { width: 11px; height: 14px; }
-    .fibraNoel-corner { width: 78px; height: 78px; top: 18px; }
-    .fibraNoel-bauble { width: 24px; height: 24px; }
-    .fibraNoel-bauble.red { right: 14px; top: 95px; }
-    .fibraNoel-bauble.gold { left: 14px; top: 95px; }
-    .fibraNoel-santa { width: 82px; right: 10px; bottom: 92px; }
-    .fibraNoel-sleigh { width: 105px; top: 60px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .fibraNoel-snowflake,
-    .fibraNoel-bulb,
-    .fibraNoel-santa,
-    .fibraNoel-sleigh,
-    .fibraNoel-star {
-      animation-duration: 0s !important;
-      animation-iteration-count: 1 !important;
-    }
-  }
+<!-- INICIO DO MODO NATAL FIBRANET V4 LEVE -->
+<style id="fibra-natal-lite-style">
+/* Decorações isoladas. Nenhum botão ou estilo original é alterado. */
+#fibra-natal-lite-luzes,#fibra-natal-lite-cena,#fibra-natal-lite-neve,
+#fibra-natal-lite-luzes *,#fibra-natal-lite-cena *{pointer-events:none!important;user-select:none;box-sizing:border-box}
+#fibra-natal-lite-luzes{position:relative;overflow:hidden;height:29px;background:linear-gradient(180deg,#0a3429,#10253f);contain:layout paint;display:flex;align-items:flex-start;justify-content:space-around;padding:0 8px;gap:4px}
+#fibra-natal-lite-luzes:before{content:"";position:absolute;top:4px;left:0;right:0;border-top:2px solid #50815b}
+#fibra-natal-lite-luzes .fnl-lamp{position:relative;display:block;width:11px;height:15px;margin-top:8px;border-radius:35% 35% 50% 50%;background:radial-gradient(circle at 30% 25%,#fff 0%,var(--cor) 37%,var(--cor) 80%);box-shadow:0 0 7px var(--cor);animation:fnl-luz 3s ease-in-out infinite alternate;animation-delay:var(--atraso)}
+#fibra-natal-lite-luzes .fnl-lamp:before{content:"";position:absolute;top:-5px;left:2px;width:7px;height:5px;border-radius:2px;background:#76907d}
+@keyframes fnl-luz{from{opacity:.55}to{opacity:1}}
+#fibra-natal-lite-neve{position:fixed;inset:0;width:100%;height:100%;z-index:9;display:block;pointer-events:none!important;contain:strict}
+#fibra-natal-lite-cena{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,4vw,55px);padding:5px 15px 12px;margin:0 auto;max-width:100%;height:104px;overflow:hidden;color:#fff;text-align:center;contain:layout paint}
+#fibra-natal-lite-cena .fnl-art{display:block;flex:none;height:82px;width:82px;object-fit:contain}
+#fibra-natal-lite-cena .fnl-art svg{width:100%;height:100%;display:block}
+#fibra-natal-lite-cena .fnl-wreath{width:58px;height:58px;align-self:center}
+#fibra-natal-lite-cena .fnl-gifts{width:65px;height:62px}
+#fibra-natal-lite-cena .fnl-santa{height:100px;width:82px}
+#fibra-natal-lite-cena .fnl-sleigh{height:55px;width:135px;align-self:center}
+#fibra-natal-lite-cena .fnl-text{align-self:center;line-height:1.25;color:#ffe0a0;font-weight:800;font-size:clamp(17px,2.5vw,28px);letter-spacing:.01em;white-space:nowrap}
+#fibra-natal-lite-cena .fnl-text small{display:block;color:#fff;font-size:11px;font-weight:600;margin-top:4px}
+#fibra-natal-lite-cena .fnl-candy{width:35px;height:35px;align-self:center}
+#fibra-natal-lite-luzes.fnl-pausa .fnl-lamp{animation-play-state:paused!important}
+@media(min-width:781px){#fibra-natal-lite-cena.fnl-com-indicador{padding-bottom:32px;height:134px}}
+@media(max-width:760px){#fibra-natal-lite-luzes{height:24px}#fibra-natal-lite-luzes .fnl-lamp{width:9px;height:12px;margin-top:6px}#fibra-natal-lite-cena{height:82px;gap:9px;padding:4px 8px 9px}#fibra-natal-lite-cena .fnl-art{width:48px;height:62px}#fibra-natal-lite-cena .fnl-santa{width:55px;height:75px}#fibra-natal-lite-cena .fnl-gifts{width:42px;height:40px}#fibra-natal-lite-cena .fnl-wreath,#fibra-natal-lite-cena .fnl-sleigh,#fibra-natal-lite-cena .fnl-candy{display:none}#fibra-natal-lite-cena .fnl-text{font-size:17px}#fibra-natal-lite-cena .fnl-text small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#fibra-natal-lite-luzes .fnl-lamp{animation:none}#fibra-natal-lite-neve{display:none}}
 </style>
-
-<div class="fibraNoel-topbar" aria-hidden="true">
-  <div class="fibraNoel-garland">
-    <div class="fibraNoel-wire"></div>
-    <div class="fibraNoel-lights" id="fibraNoelLights"></div>
-  </div>
-</div>
-
-<div class="fibraNoel-overlay" id="fibraNoelOverlay" aria-hidden="true">
-  <div class="fibraNoel-snow-layer" id="fibraNoelSnow"></div>
-  <div class="fibraNoel-decor-layer">
-    <div class="fibraNoel-corner tl">
-      <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 16c18 6 32 18 42 38 5 10 9 15 19 20 16 8 31 10 51 10" fill="none" stroke="#2f7b4e" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="48" cy="45" r="7" fill="#ff4d5e"/>
-        <circle cx="68" cy="60" r="7" fill="#ffd34d"/>
-        <circle cx="86" cy="74" r="7" fill="#35b8ff"/>
-        <circle cx="98" cy="85" r="6" fill="#42db86"/>
-        <circle cx="62" cy="36" r="4" fill="#fff" opacity=".9"/>
-        <circle cx="77" cy="52" r="4" fill="#fff" opacity=".9"/>
-      </svg>
-    </div>
-    <div class="fibraNoel-corner tr">
-      <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-        <path d="M14 16c18 6 32 18 42 38 5 10 9 15 19 20 16 8 31 10 51 10" fill="none" stroke="#2f7b4e" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="48" cy="45" r="7" fill="#ff4d5e"/>
-        <circle cx="68" cy="60" r="7" fill="#ffd34d"/>
-        <circle cx="86" cy="74" r="7" fill="#35b8ff"/>
-        <circle cx="98" cy="85" r="6" fill="#42db86"/>
-        <circle cx="62" cy="36" r="4" fill="#fff" opacity=".9"/>
-        <circle cx="77" cy="52" r="4" fill="#fff" opacity=".9"/>
-      </svg>
-    </div>
-    <div class="fibraNoel-bauble gold"></div>
-    <div class="fibraNoel-bauble red"></div>
-  </div>
-  <div class="fibraNoel-santa-layer">
-    <div class="fibraNoel-sleigh">
-      <svg viewBox="0 0 260 90" xmlns="http://www.w3.org/2000/svg">
-        <g fill="#d32f2f">
-          <path d="M82 50c10-20 40-20 47 0h40c6 0 10 4 12 9l12 0c8 0 14 5 16 12h12c4 0 7 3 7 7h-26c-3 6-10 10-18 10-7 0-13-3-17-8H96c-7 0-14-3-18-9H42c-15 0-24-7-30-20h17c8 9 18 12 31 12h11c4-4 7-8 11-13z"/>
-          <circle cx="95" cy="39" r="6" fill="#ffd8c0"/>
-          <path d="M88 29h18l5 9H83z" fill="#b71c1c"/>
-          <path d="M90 28c4-9 17-9 21 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-          <path d="M77 45c-7-12 2-24 12-24s15 5 20 15" fill="#fff" opacity=".9"/>
-        </g>
-        <g fill="#7b4b1e">
-          <path d="M8 67h80c14 0 26 8 32 18h-11c-6-7-13-10-22-10H35c-11 0-21-3-27-8z"/>
-          <path d="M155 67h65c7 0 14-1 20-5l9 0c-5 12-15 20-28 20h-65c-10 0-19-3-26-8h14c4-5 7-6 11-7z"/>
-        </g>
-      </svg>
-    </div>
-    <div class="fibraNoel-santa">
-      <svg viewBox="0 0 170 190" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="85" cy="175" rx="52" ry="10" fill="rgba(0,0,0,.14)"/>
-        <circle cx="85" cy="48" r="26" fill="#ffd8c0"/>
-        <path d="M60 42c2-23 34-31 49-10l10 14H57z" fill="#d92929"/>
-        <circle cx="118" cy="33" r="8" fill="#fff"/>
-        <path d="M66 68c5 12 15 20 20 20s15-8 20-20" fill="#fff"/>
-        <circle cx="75" cy="48" r="2.5" fill="#333"/>
-        <circle cx="95" cy="48" r="2.5" fill="#333"/>
-        <path d="M80 59c3 3 8 3 11 0" stroke="#b33" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <rect x="48" y="88" width="74" height="62" rx="22" fill="#d92929"/>
-        <rect x="48" y="104" width="74" height="12" fill="#fff"/>
-        <rect x="79" y="88" width="12" height="62" fill="#fff"/>
-        <rect x="68" y="111" width="34" height="18" rx="4" fill="#4e2d14"/>
-        <rect x="79" y="114" width="12" height="12" rx="2" fill="#ffcf54"/>
-        <path d="M48 98c-16 4-24 18-23 26 9-3 17-8 24-17" fill="#d92929"/>
-        <path d="M122 98c16 4 24 18 23 26-9-3-17-8-24-17" fill="#d92929"/>
-        <circle cx="26" cy="126" r="8" fill="#ffd8c0"/>
-        <circle cx="144" cy="126" r="8" fill="#ffd8c0"/>
-        <path d="M64 150v20" stroke="#d92929" stroke-width="10" stroke-linecap="round"/>
-        <path d="M106 150v20" stroke="#d92929" stroke-width="10" stroke-linecap="round"/>
-        <path d="M56 172h20" stroke="#2a2a2a" stroke-width="8" stroke-linecap="round"/>
-        <path d="M98 172h20" stroke="#2a2a2a" stroke-width="8" stroke-linecap="round"/>
-      </svg>
-    </div>
-  </div>
-</div>
-
+<div id="fibra-natal-lite-luzes" aria-hidden="true"></div>
+<canvas id="fibra-natal-lite-neve" aria-hidden="true"></canvas>
+<div id="fibra-natal-lite-cena" aria-hidden="true"><span class="fnl-art fnl-wreath"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+<circle cx="60" cy="60" fill="none" r="34" stroke="#2f7d4f" stroke-dasharray="7 8" stroke-linecap="round" stroke-width="19"></circle>
+<circle cx="60" cy="60" fill="rgba(255,255,255,.06)" r="23"></circle>
+<circle cx="37" cy="48" fill="#ff5a6d" r="4"></circle>
+<circle cx="83" cy="52" fill="#ffd14d" r="4"></circle>
+<circle cx="52" cy="84" fill="#35b8ff" r="4"></circle>
+<circle cx="77" cy="79" fill="#41dd88" r="4"></circle>
+<path d="M45 24c4 12 14 20 26 24" fill="none" stroke="#2b6f47" stroke-linecap="round" stroke-width="8"></path>
+<path d="M60 78l-18 10 5-17-14-11 18-1 9-16 7 16 18 1-14 11 5 17z" fill="#ff9b24" opacity=".15"></path>
+<path d="M46 87c10-2 19-2 28 0" fill="#c62828"></path>
+<path d="M44 86l14 12 2-11z" fill="#de3a3a"></path>
+<path d="M76 86l-14 12-2-11z" fill="#de3a3a"></path>
+</svg></span><span class="fnl-art fnl-tree"><svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#8d5a2b" height="20" rx="3" width="16" x="42" y="112"></rect>
+<polygon fill="#17884d" points="50,14 22,54 38,54 16,84 36,84 10,114 90,114 64,84 84,84 62,54 78,54"></polygon>
+<circle cx="50" cy="12" fill="#ffd34d" r="7"></circle>
+<circle cx="32" cy="59" fill="#ff5a6d" r="4"></circle>
+<circle cx="64" cy="61" fill="#35b8ff" r="4"></circle>
+<circle cx="27" cy="89" fill="#ffd34d" r="4"></circle>
+<circle cx="73" cy="88" fill="#ff77e0" r="4"></circle>
+<circle cx="48" cy="72" fill="#41dd88" r="4"></circle>
+<path d="M40 100h20" opacity=".8" stroke="#ffffff" stroke-linecap="round" stroke-width="3"></path>
+</svg></span><span class="fnl-art fnl-gifts"><svg viewBox="0 0 90 80" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ff6c6c" height="32" rx="4" width="35" x="5" y="28"></rect>
+<rect fill="#ffd34d" height="32" width="8" x="18" y="28"></rect>
+<rect fill="#ffd34d" height="7" width="35" x="5" y="42"></rect>
+<path d="M22 20c-7-10 10-14 12-2-3 4-8 6-12 2z" fill="#ffd34d"></path>
+<path d="M22 20c8-12 20-4 15 3-6 2-11-1-15-3z" fill="#ff9cc7"></path>
+<rect fill="#37b4ff" height="40" rx="4" width="38" x="42" y="20"></rect>
+<rect fill="#fff" height="40" width="8" x="57" y="20"></rect>
+<rect fill="#fff" height="7" width="38" x="42" y="36"></rect>
+<path d="M60 13c-8-10 9-14 11-2-2 4-7 6-11 2z" fill="#fff"></path>
+<path d="M60 13c8-12 20-4 15 3-6 2-11-1-15-3z" fill="#ff5a6d"></path>
+</svg></span><span class="fnl-text">Feliz Natal!<small>FIBRANET.COM</small></span><span class="fnl-art fnl-santa"><svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="91" cy="200" fill="rgba(0,0,0,.15)" rx="56" ry="12"></ellipse>
+<circle cx="90" cy="56" fill="#ffd8c0" r="28"></circle>
+<path d="M63 50c3-24 37-33 53-11l10 16H59z" fill="#d9232d"></path>
+<circle cx="127" cy="38" fill="#fff" r="8"></circle>
+<path d="M71 79c6 15 16 23 19 23 5 0 15-9 21-23" fill="#fff"></path>
+<circle cx="80" cy="58" fill="#2b2b2b" r="2.8"></circle>
+<circle cx="100" cy="58" fill="#2b2b2b" r="2.8"></circle>
+<circle cx="90" cy="68" fill="#ffb3b3" r="4"></circle>
+<path d="M84 71c4 3 9 3 13 0" fill="none" stroke="#b63a3a" stroke-linecap="round" stroke-width="2.6"></path>
+<rect fill="#d9232d" height="68" rx="24" width="80" x="50" y="98"></rect>
+<rect fill="#fff" height="13" width="80" x="50" y="116"></rect>
+<rect fill="#fff" height="68" width="12" x="84" y="98"></rect>
+<rect fill="#59351b" height="18" rx="4" width="38" x="71" y="123"></rect>
+<rect fill="#ffd34d" height="12" rx="2" width="14" x="83" y="126"></rect>
+<path d="M50 108c-17 4-27 21-25 32 11-3 20-10 27-20" fill="#d9232d"></path>
+<path d="M130 108c17 4 27 21 25 32-11-3-20-10-27-20" fill="#d9232d"></path>
+<circle cx="26" cy="139" fill="#ffd8c0" r="9"></circle>
+<circle cx="154" cy="139" fill="#ffd8c0" r="9"></circle>
+<path d="M70 166v24" stroke="#d9232d" stroke-linecap="round" stroke-width="10"></path>
+<path d="M110 166v24" stroke="#d9232d" stroke-linecap="round" stroke-width="10"></path>
+<path d="M60 190h24" stroke="#232323" stroke-linecap="round" stroke-width="8"></path>
+<path d="M101 190h24" stroke="#232323" stroke-linecap="round" stroke-width="8"></path>
+<path d="M153 132c8 2 12 10 9 18-4-3-9-5-14-8" fill="#ffd8c0"></path>
+<path d="M144 120c12 7 15 21 10 31" fill="none" stroke="#d9232d" stroke-linecap="round" stroke-width="9"></path>
+</svg></span><span class="fnl-art fnl-candy"><svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+<g transform="rotate(-25 30 30)">
+<rect fill="#fff" height="36" rx="12" width="24" x="18" y="12"></rect>
+<path d="M18 17h24M18 28h24M18 39h24" stroke="#ff465f" stroke-width="6"></path>
+<path d="M14 18l-8-4 2 11 6-1z" fill="#46bfff"></path>
+<path d="M46 18l8-4-2 11-6-1z" fill="#46bfff"></path>
+<path d="M14 42l-8 4 2-11 6 1z" fill="#46bfff"></path>
+<path d="M46 42l8 4-2-11-6 1z" fill="#46bfff"></path>
+</g>
+</svg></span><span class="fnl-art fnl-sleigh"><svg viewBox="0 0 290 100" xmlns="http://www.w3.org/2000/svg">
+<g fill="#cf2727">
+<path d="M86 54c11-21 43-20 50 0h43c6 0 11 4 13 9h18c11 0 19 6 23 16h15c4 0 7 3 7 7h-31c-4 7-12 12-22 12-8 0-15-3-20-9H102c-9 0-17-4-22-10H45C26 79 13 71 6 56h20c8 10 20 14 34 14h12c4-5 8-9 14-16z"></path>
+<circle cx="100" cy="41" fill="#ffd8c0" r="7"></circle>
+<path d="M93 30h20l5 10H88z" fill="#aa1717"></path>
+<path d="M96 29c5-10 18-10 22 0" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5"></path>
+<path d="M83 48c-7-14 3-27 14-27s17 8 21 16" fill="#fff" opacity=".94"></path>
+</g>
+<g fill="#7c4a1c">
+<path d="M8 72h92c16 0 29 9 36 20h-13c-7-7-16-11-27-11H39c-12 0-23-3-31-9z"></path>
+<path d="M160 72h74c8 0 15-1 22-5h11c-5 14-17 24-31 24h-75c-12 0-22-3-30-10h16c3-4 8-7 13-9z"></path>
+</g>
+</svg></span></div>
 <script>
-(function () {
-  if (window.__FIBRA_NOEL_V2__) return;
-  window.__FIBRA_NOEL_V2__ = true;
-
-  var snow = document.getElementById('fibraNoelSnow');
-  var lights = document.getElementById('fibraNoelLights');
-  var isMobile = window.innerWidth <= 640;
-  var snowCount = isMobile ? 38 : 78;
-  var lightCount = isMobile ? 18 : 34;
-  var colors = ['red','yellow','blue','green','orange'];
-
-  for (var i = 0; i < lightCount; i++) {
-    var wrap = document.createElement('div');
-    wrap.className = 'fibraNoel-bulb-wrap';
-    var bulb = document.createElement('span');
-    bulb.className = 'fibraNoel-bulb ' + colors[i % colors.length];
-    wrap.appendChild(bulb);
-    lights.appendChild(wrap);
+(function(){
+  'use strict';
+  var canvas=document.getElementById('fibra-natal-lite-neve');
+  var lights=document.getElementById('fibra-natal-lite-luzes');
+  var scene=document.getElementById('fibra-natal-lite-cena');
+  if(!canvas||!lights||!scene||canvas.dataset.ready)return;
+  canvas.dataset.ready='1';
+  var top=document.querySelector('.topbar')||document.querySelector('header')||document.body.firstElementChild;
+  if(top&&top!==lights)top.before(lights);
+  var hero=document.querySelector('.hero')||document.querySelector('.hero-top');
+  if(hero){var down=hero.querySelector('.scroll-down'); if(down){down.before(scene);scene.classList.add('fnl-com-indicador');}else hero.appendChild(scene);}
+  else scene.style.background='#10253f';
+  var ctx=canvas.getContext('2d');
+  var mobile=matchMedia('(max-width: 760px)');
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  var w=0,h=0,scale=1,flakes=[],timer=0,raf=0,resizeTimer=0,last=0,running=false;
+  // A neve usa um unico canvas, em vez de dezenas de elementos HTML animados.
+  var colors=['#ff5364','#ffc94d','#59c8ff','#57df91','#ffa150'];
+  function makeLights(){
+    lights.replaceChildren();
+    var frag=document.createDocumentFragment();
+    var count=mobile.matches?14:26;
+    for(var i=0;i<count;i++){
+      var bulb=document.createElement('span');bulb.className='fnl-lamp';
+      bulb.style.setProperty('--cor',colors[i%colors.length]);bulb.style.setProperty('--atraso',(-i*.24)+'s');frag.appendChild(bulb);
+    }lights.appendChild(frag);
   }
-
-  for (var s = 0; s < snowCount; s++) {
-    var flake = document.createElement('div');
-    flake.className = 'fibraNoel-snowflake';
-    flake.textContent = ['❄','•','✦'][Math.floor(Math.random()*3)];
-    flake.style.left = Math.random() * 100 + 'vw';
-    flake.style.fontSize = (Math.random() * 16 + 10) + 'px';
-    flake.style.opacity = (Math.random() * .55 + .35).toFixed(2);
-    flake.style.setProperty('--drift', ((Math.random() * 120) - 60) + 'px');
-    flake.style.animationDuration = (Math.random() * 8 + 8) + 's';
-    flake.style.animationDelay = (-Math.random() * 14) + 's';
-    snow.appendChild(flake);
+  function resetFlake(f,initial){
+    f.x=Math.random()*w;f.y=initial?Math.random()*h:-8-Math.random()*60;
+    f.r=.9+Math.random()*2.6;f.v=22+Math.random()*40;f.dx=(Math.random()-.5)*17;f.a=.38+Math.random()*.38;
   }
-
-  var overlay = document.getElementById('fibraNoelOverlay');
-  for (var t = 0; t < 18; t++) {
-    var star = document.createElement('div');
-    star.className = 'fibraNoel-star';
-    star.style.left = (Math.random() * 100) + '%';
-    star.style.top = (Math.random() * 100) + '%';
-    star.style.animationDelay = (Math.random() * 2.2) + 's';
-    overlay.appendChild(star);
+  function size(){
+    w=Math.max(1,window.innerWidth);h=Math.max(1,window.innerHeight);
+    // Resolucao limitada: evita multiplicar o custo em monitores 4K/Retina.
+    scale=Math.min(1,1280/w,800/h);
+    canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+    if(ctx)ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+    var count=mobile.matches?30:60; if(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)count=mobile.matches?24:42;
+    flakes=Array.from({length:count},function(){var f={};resetFlake(f,true);return f;});
+    makeLights();
   }
-
-  document.addEventListener('visibilitychange', function () {
-    var state = document.hidden ? 'paused' : 'running';
-    document.querySelectorAll('.fibraNoel-snowflake, .fibraNoel-bulb, .fibraNoel-santa, .fibraNoel-sleigh, .fibraNoel-star').forEach(function (el) {
-      el.style.animationPlayState = state;
-    });
-  });
+  function frame(now){
+    raf=0;if(!running)return;
+    var dt=last?Math.min((now-last)/1000,.12):0;last=now;
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle='#fff';
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];f.y+=f.v*dt;f.x+=f.dx*dt;
+      if(f.y>h+8)resetFlake(f,false);
+      if(f.x<-8)f.x=w+8;if(f.x>w+8)f.x=-8;
+      ctx.globalAlpha=f.a;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+      // Contorno fino ajuda a ver a neve em fundos claros, sem sombras borradas.
+      ctx.strokeStyle='#97b6ce';ctx.lineWidth=.6;ctx.stroke();
+    }ctx.globalAlpha=1;
+    // Limite de aproximadamente 24 quadros por segundo, sem trabalho a 60/120 Hz.
+    timer=setTimeout(function(){timer=0;if(running)raf=requestAnimationFrame(frame);},1000/24);
+  }
+  function stop(){running=false;clearTimeout(timer);cancelAnimationFrame(raf);timer=raf=0;last=0;}
+  function sync(){
+    var paused=document.hidden||reduced.matches;
+    lights.classList.toggle('fnl-pausa',paused);
+    if(paused||!ctx){stop();if(ctx&&reduced.matches)ctx.clearRect(0,0,w,h);return;}
+    if(!running){running=true;last=0;raf=requestAnimationFrame(frame);}
+  }
+  size();sync();
+  document.addEventListener('visibilitychange',sync);
+  window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){size();sync();},180);},{passive:true});
+  if(reduced.addEventListener)reduced.addEventListener('change',sync);else if(reduced.addListener)reduced.addListener(sync);
+  window.addEventListener('pagehide',stop);window.addEventListener('pageshow',sync);
 })();
 </script>
-<!-- FIM DO MODO NATAL FIBRANET V2 -->
+<!-- FIM DO MODO NATAL FIBRANET V4 LEVE -->
 </body>
 </html>
