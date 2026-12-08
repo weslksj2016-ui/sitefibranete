@@ -1,632 +1,658 @@
 <!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-10949577008">
-</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FIBRANET.COM | Internet Fibra Óptica em Petrolina</title>
+<meta content="Internet fibra óptica em Petrolina-PE e região. Conheça os planos da FIBRANET.COM, consulte cobertura e fale com nossa equipe pelo WhatsApp." name="description"/>
+<meta content="#ff7900" name="theme-color"/>
+<meta content="website" property="og:type"/>
+<meta content="pt_BR" property="og:locale"/>
+<meta content="FIBRANET.COM | Fibra óptica em Petrolina-PE" property="og:title"/>
+<meta content="Mais velocidade, mais estabilidade e atendimento local com a FIBRANET.COM." property="og:description"/>
+<meta content="https://i.imgur.com/YlmPqhI.png" property="og:image"/>
+<link href="https://i.imgur.com/YlmPqhI.png" rel="icon"/>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-10949577008"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-10949577008');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);} 
+gtag('js', new Date());
+gtag('config', 'AW-10949577008');
 </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FIBRANET.COM</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-  <style>
-/* --- seu CSS existente (copiado de entrada) --- */
-.btn-contrato {
-  display: inline-block;
-  padding: 10px 20px;
-  background-color: #0052cc; /* azul Fibranet */
-  color: white;
-  text-decoration: none;
-  border-radius: 8px;
-  font-weight: bold;
-  transition: background-color 0.3s ease;
-  cursor: pointer;
-  margin-top: 1rem;
-}
-
-.btn-contrato:hover {
-  background-color: #003e99; /* azul mais escuro no hover */
-}
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-      font-family: 'Segoe UI', sans-serif;
-    }
-
-    body {
-      background-color: #f4f7fc;
-      color: #333;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 2rem;
-      background-color: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    header .logo img {
-      height: 60px;
-    }
-
-    nav a {
-      margin-left: 20px;
-      text-decoration: none;
-      color: #0052cc;
-      font-weight: 500;
-    }
-
-    .glowing-outline {
-      filter: drop-shadow(0 0 1px white) drop-shadow(0 0 2px white) drop-shadow(0 0 8px rgba(0, 123, 255, 0.8));
-      transition: all 0.3s ease;
-    }
-
-    .glowing-outline:hover {
-      filter: drop-shadow(0 0 2px white) drop-shadow(0 0 4px white) drop-shadow(0 0 12px rgba(0, 123, 255, 1));
-      transform: scale(1.05);
-    }
-
-    .hero {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 4rem 2rem;
-      background: linear-gradient(90deg, #0052cc 40%, #ff7900 60%);
-      color: #fff;
-      flex-wrap: wrap;
-      text-align: center;
-    }
-
-    .hero-left img {
-      max-width: 300px;
-    }
-
-    .animated-text {
-      font-size: 2.2rem;
-      font-weight: bold;
-      margin-bottom: 2rem;
-    }
-
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .hero-buttons button {
-      padding: 1rem 2rem;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-
-    .btn-planos {
-      background-color: #fff;
-      color: #0052cc;
-    }
-
-    .btn-contato {
-      background-color: #fff;
-      color: #ff7900;
-    }
-
-    .btn-fatura {
-      background-color: #333;
-      color: #fff;
-    }
-
-    .plan-container {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-      padding: 2rem;
-    }
-
-    .plan-box {
-      background: #fff;
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      width: 300px;
-      text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .plan-box:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-    }
-
-    .plan-box.popular {
-      border: 3px solid orange;
-    }
-
-    .plan-title {
-      font-size: 1.8rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .plan-speed {
-      font-size: 2rem;
-      color: #0052cc;
-      font-weight: bold;
-      margin: 0.5rem 0;
-      text-shadow: 0 0 4px rgba(0,123,255,0.5);
-    }
-
-    .plan-price {
-      font-size: 1.5rem;
-      margin: 1rem 0;
-    }
-
-    .plan-benefits {
-      list-style: none;
-      font-size: 1.1rem;
-      margin: 1rem 0 2rem;
-    }
-
-    .plan-button {
-      padding: 0.8rem 1.5rem;
-      background-color: #0052cc;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
-
-    .plan-button:hover {
-      background-color: #003e99;
-    }
-
-    section#planos h2 {
-      text-align: center;
-      font-size: 2.8rem;
-      color:#0052cc;
-      margin: 2rem 0 0.5rem;
-    }
-
-    section#planos p {
-      text-align: center;
-      font-size: 1.4rem;
-      margin-bottom: 2rem;
-    }
-
-    section#sobre {
-      padding: 4rem 2rem;
-      background: #eaf1fb;
-      text-align: center;
-    }
-
-    section#sobre h2,
-    section#depoimentos h2,
-    section#contato h2 {
-      font-size: 2.5rem;
-      color: #0052cc;
-      margin-bottom: 1rem;
-    }
-
-    section#sobre p {
-      font-size: 1.2rem;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    #depoimentos {
-      padding: 4rem 2rem;
-      background-color: #fff;
-      text-align: center;
-    }
-
-    .depoimento-container {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-      margin-top: 2rem;
-    }
-
-    .depoimento-box {
-      background-color: #f4f7fc;
-      border-radius: 10px;
-      padding: 1.5rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      width: 280px;
-    }
-
-    .estrela {
-      color: #f5b301;
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-    }
-
-    #contato {
-      padding: 4rem 2rem;
-      background-color: #f4f7fc;
-      text-align: center;
-    }
-
-    #contato a {
-      background-color: #25D366;
-      color: white;
-      padding: 1rem 2rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 1.2rem;
-      display: inline-block;
-      margin-top: 1rem;
-    }
-
-    footer {
-      background-color: #001f3f;
-      color: white;
-      text-align: center;
-      padding: 2rem;
-    }
-
-    .social-links a {
-      margin: 0 10px;
-      color: white;
-      font-size: 1.2rem;
-      text-decoration: none;
-    }
-
-    .info {
-      margin-top: 1rem;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 768px) {
-      .hero {
-        flex-direction: column;
-      }
-
-      .hero-buttons {
-        flex-direction: column;
-      }
-
-      .plan-box {
-        width: 100%;
-      }
-
-      .depoimento-box {
-        width: 100%;
-      }
-    }
-
-/* --- estilos do botão flutuante WhatsApp --- */
-.whatsapp-float {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  background-color: #25D366;
-  color: #fff;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  font-size: 26px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-  z-index: 2000;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-  position: fixed;
-  align-items: center;
-  gap: 10px;
-}
-
-/* label visível em telas maiores */
-.whatsapp-float .wa-label {
-  display: none; /* escondido em mobile para economizar espaço */
-  font-size: 0.95rem;
-  font-weight: 600;
-  background: rgba(255,255,255,0.06);
-  padding: 8px 12px;
-  border-radius: 20px;
-  color: white;
-  white-space: nowrap;
-  margin-left: 8px;
-  box-shadow: none;
-}
-
-/* show label on wider screens */
-@media (min-width: 600px) {
-  .whatsapp-float {
-    width: auto;
-    height: 56px;
-    padding: 0 14px;
-    border-radius: 30px;
-  }
-  .whatsapp-float i { font-size: 22px; }
-  .whatsapp-float .wa-label { display: inline-block; }
-}
-
-/* hover effect */
-.whatsapp-float:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 30px rgba(0,0,0,0.25);
-  text-decoration: none;
-  color: #fff;
-}
-
-/* pulsing ring */
-.whatsapp-float::after {
-  content: "";
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 rgba(37,211,102,0.6);
-  animation: pulse 2.4s infinite;
-  z-index: -1;
-}
-
-@media (min-width: 600px) {
-  .whatsapp-float::after {
-    right: 14px;
-    bottom: 14px;
-    width: 56px;
-    height: 56px;
-  }
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(0.9);
-    box-shadow: 0 0 0 0 rgba(37,211,102,0.6);
-    opacity: 0.9;
-  }
-  70% {
-    transform: scale(1.6);
-    box-shadow: 0 0 0 14px rgba(37,211,102,0);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.6);
-    box-shadow: 0 0 0 14px rgba(37,211,102,0);
-    opacity: 0;
-  }
-}
-
-/* acessibilidade */
-.whatsapp-float:focus {
-  outline: 3px solid rgba(0,0,0,0.12);
-  outline-offset: 3px;
-}
-
-/* pequeno ajuste para quando o footer tiver z-index alto */
-body > .whatsapp-float { z-index: 2000; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="logo">
-      <img src="https://i.imgur.com/YlmPqhI.png" alt="Fibranet Logo" class="glowing-outline" />
-    </div>
-    <nav>
-      <a href="#inicio">Início</a>
-      <a href="#planos">Planos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#depoimentos">Depoimentos</a>
-      <a href="#contato">Contato</a>
-    </nav>
-  </header>
-
-  <section class="hero" id="inicio">
-    <div class="hero-left">
-      <img src="https://i.imgur.com/YlmPqhI.png" alt="Logo Fibranet" class="glowing-outline" />
-    </div>
-    <div class="hero-right">
-      <div class="animated-text">Conectando você ao futuro com qualidade e velocidade!</div>
-      <div class="hero-buttons">
-		<button class="btn-planos" onclick="document.getElementById('planos').scrollIntoView({behavior: 'smooth'})">Planos</button>
-	    <button class="btn-contato" onclick="document.getElementById('contato').scrollIntoView({behavior: 'smooth'})">Contato</button>
-        <button class="btn-fatura" onclick="window.location.href='https://fibranetpetrolina.sgp.net.br/accounts/central/login'">Faturas</button>
-        <button class="btn-planos" onclick="window.open('cadastro.html', '_blank')">Faça seu cadastro</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="planos">
-    <h2>Nossos Planos</h2>
-    <p>Escolha o plano ideal para suas necessidades com a melhor relação custo-benefício do mercado.</p>
-    <div class="plan-container">
-      <div class="plan-box">
-        <div class="plan-title">Plano Básico</div>
-        <div class="plan-speed">100 MEGAS</div>
-        <div class="plan-price">R$ 59,90</div>
-        <ul class="plan-benefits">
-          <li>Instalação em até 24h (se viável)</li>
-          <li>Wi-Fi incluso(comodato)</li>
-          <li>Suporte 24h</li>
-        </ul>
-        <button class="plan-button" onclick="window.location.href='https://wa.me/5587981401709?text=Ola!%20Gostaria%20de%20assinar%20o%20plano%20Básico%20de%20100%20MEGAS'">Assine agora</button>
-      </div>
-
-      <div class="plan-box popular">
-        <div class="plan-title">Plano Popular</div>
-        <div class="plan-speed">440 MEGAS</div>
-        <div class="plan-price">R$ 79,90</div>
-        <ul class="plan-benefits">
-          <li>Instalação em até 24h (se viável)</li>
-          <li>Wi-Fi incluso(comodato)</li>
-          <li>Suporte 24h</li>
-	  <li>APP de Filmes e Series</li>
-        </ul>
-        <button class="plan-button" onclick="window.location.href='https://wa.me/5587981401709?text=Ola!%20Gostaria%20de%20assinar%20o%20plano%20Popular%20de%20220%20MEGAS'">Assine agora</button>
-      </div>
-
-      <div class="plan-box">
-        <div class="plan-title">Plano Família</div>
-        <div class="plan-speed">600 MEGAS</div>
-        <div class="plan-price">R$ 99,90</div>
-        <ul class="plan-benefits">
-          <li>Instalação em até 24h (se viável)</li>
-          <li>Wi-Fi incluso(comodato)</li>
-          <li>Atendimento Preferencial</li>
-	  <li>APP de Filmes e Series</li>
-	  <li>Roteador Extra (Se nescessario)</li>
-        </ul>
-        <button class="plan-button" onclick="window.location.href='https://wa.me/5587981401709?text=Ola!%20Gostaria%20de%20assinar%20o%20plano%20Premium%20de%20600%20MEGA'">Assine agora</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="sobre">
-    <h2>Sobre a Fibranet</h2>
-    <p>Fundada em 2020, a FIBRANET.COM nasceu com o propósito de transformar a experiência de conexão à internet em Petrolina e região. Especializada em internet fibra óptica, a empresa oferece planos residenciais e empresariais com altíssima velocidade, estabilidade de conexão e um atendimento humanizado.
-
-Ao longo dos anos, a FIBRANET.COM consolidou-se como referência em qualidade de serviço e inovação tecnológica, sempre priorizando o cliente em cada detalhe, do primeiro contato ao suporte técnico. Com infraestrutura moderna e equipe dedicada, conectamos nossos clientes ao mundo com confiança, desempenho e agilidade.</p>
-  </section>
-	
-  <section id="depoimentos">
-    <h2>O que nossos clientes estão dizendo</h2>
-    <div class="depoimento-container">
-      <div class="depoimento-box">
-        <div class="estrela">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p>"Excelente qualidade de internet, nunca me deixou na mão!"</p>
-        <p>- João Silva</p>
-      </div>
-      <div class="depoimento-box">
-        <div class="estrela">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p>"Atendimento de primeira! A instalação foi rápida e sem complicação."</p>
-        <p>- Maria Oliveira</p>
-      </div>
-      <div class="depoimento-box">
-        <div class="estrela">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p>"Super satisfeita com o plano de 600 mega, melhor custo-benefício."</p>
-        <p>- Ana Costa</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contato">
-    <h2>Entre em Contato</h2>
-    <p>Fale com a nossa equipe pelo WhatsApp clicando no botão abaixo:</p>
-    <a href="https://wa.me/5587981401709" target="_blank">
-          <i class="fab fa-whatsapp"></i> Falar no WhatsApp
-  </a>
-  <br /><br />
-</section>
-
-  <footer>
-    <footer style="background-color: #002244; color: white; padding: 2rem; text-align: center;">
-  <div style="margin-bottom: 1rem;">
-    <strong>FIBRANET.COM</strong><br />
-    CNPJ: 35.975.573/0001-15<br />
-
-    Rua 11, nº 251-A, Santa Luzia, Petrolina-PE
-<p>Telefone: (87) 98123-0707 / (87) 98842-9444 / (87) 98161-6006</p>
-  </div>
-  <div class="footer-socials" style="margin-bottom: 1rem;">
-    <a href="https://www.instagram.com/fibranet.com_oficial/" target="_blank" style="color: white; margin: 0 10px; font-size: 1.5rem;">
-      <i class="fab fa-instagram"></i>
-    </a>
-  </div>
-  <div>&copy; 2020 FIBRANET.COM - Todos os direitos reservados</div>
-
-   <div style="position: relative; margin-top: 1rem; font-size: 10px; color: #ccc; text-align: right;">
-      <span style="font-size: 14px; font-weight: bold;">Criado por:</span>
-      <a href="https://www.instagram.com/websolucoes_oficial/" target="_blank">
-        <img src="https://imgur.com/xlGpJC7.png" alt="Web Soluções" style="height: 30px; vertical-align: middle; margin-left: 5px;">
-      </a>
-    </div>
-</footer>
-
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-/>
 <style>
-.whatsapp-float {
-  position: fixed;
-  right: 80px;
-  bottom: 100px;
-  background-color: #25d366;
-  color: #fff;
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  font-size: 36px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-  z-index: 2000;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  overflow: visible;
+:root{
+  --navy:#081b33;
+  --navy-2:#0c2749;
+  --blue:#0f57d6;
+  --blue-2:#1c78ff;
+  --orange:#ff7900;
+  --orange-2:#ff9b36;
+  --orange-3:#ffd0a3;
+  --orange-soft:#fff2e4;
+  --white:#ffffff;
+  --bg:#f7f9fd;
+  --ink:#13253d;
+  --muted:#62748a;
+  --line:#dce6f2;
+  --green:#12a150;
+  --danger:#ff5c5c;
+  --radius:24px;
+  --shadow:0 20px 60px rgba(5, 28, 60, .10);
+  --shadow-soft:0 12px 36px rgba(255,121,0,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--white);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+img{max-width:100%;height:auto}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{line-height:1.06;letter-spacing:-.04em}
+h1{font-size:clamp(2.8rem,6vw,5.5rem);font-weight:900}
+h2{font-size:clamp(2rem,4vw,3.4rem);font-weight:900}
+h3{font-size:1.2rem}
+p{color:var(--muted)}
+:focus-visible{outline:3px solid #ffab61;outline-offset:4px;border-radius:12px}
+.wrap{width:min(1200px, calc(100% - 42px));margin-inline:auto}
+.section{padding:92px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(255,121,0,.12);color:var(--orange);font-size:.76rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 6px rgba(255,121,0,.14)}
+.section-head{max-width:760px;margin:0 auto 42px;text-align:center}
+.section-head p{margin-top:14px;font-size:1.04rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;min-height:52px;border-radius:16px;border:1px solid transparent;font-weight:800;font-size:.95rem;transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:linear-gradient(135deg,var(--orange),var(--orange-2));color:#1d1b17;box-shadow:var(--shadow-soft)}
+.btn-primary:hover{box-shadow:0 18px 40px rgba(255,121,0,.28)}
+.btn-secondary{background:#fff;color:var(--blue);border-color:#d8e5fb}
+.btn-secondary:hover{background:#f6f9ff}
+.btn-dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.btn-dark:hover{background:rgba(255,255,255,.15)}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.topbar{background:linear-gradient(90deg,var(--navy),var(--navy-2));color:#d9e6ff;font-size:.82rem}
+.topbar .wrap{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0}
+.topbar-group{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.topbar-item{display:flex;align-items:center;gap:7px}
+.header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(12,39,73,.08)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:82px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0;position:relative;padding:8px 10px;border-radius:20px;transition:transform .22s ease}
+.brand img{width:185px;max-height:72px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 0 3px rgba(255,255,255,.85)) drop-shadow(0 0 10px rgba(20,105,245,.45)) drop-shadow(0 0 22px rgba(20,105,245,.45));transition:transform .22s ease, filter .22s ease}
+.nav{display:flex;align-items:center;gap:24px;font-weight:700;font-size:.94rem}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--orange),var(--orange-2));transition:width .2s ease}
+.nav a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-actions .btn{min-height:46px;padding:11px 16px;font-size:.88rem}
+.menu-toggle{display:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;border:1px solid #dde8f6;background:#fff;color:var(--ink)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#081b33 0%,#0c2749 42%,#123f74 100%);color:#fff;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none}
+.hero::before{width:480px;height:480px;background:radial-gradient(circle, rgba(255,121,0,.28), rgba(255,121,0,0) 70%);top:-120px;right:-120px;animation:floatGlow 8s ease-in-out infinite}
+.hero::after{width:380px;height:380px;background:radial-gradient(circle, rgba(28,120,255,.20), rgba(28,120,255,0) 70%);bottom:-120px;left:-120px;animation:floatGlow 10s ease-in-out infinite reverse}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:42px;padding:78px 0 110px;min-height:680px;position:relative}
+.hero-copy{position:relative;z-index:2}
+.hero-copy p{max-width:620px;color:#d7e6fb;font-size:1.1rem;margin:22px 0 32px}
+.hero-copy h1 span{display:inline-block;color:#ffb05a;text-shadow:0 0 24px rgba(255,176,90,.18)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:12px 15px;border-radius:16px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);color:#ecf4ff;font-size:.88rem;font-weight:700}
+.hero-badge .icon{color:#ffb15d}
+.hero-visual{position:relative;min-height:480px;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.16);animation:spinSlow 20s linear infinite}
+.ring.r1{width:470px;height:470px}
+.ring.r2{width:360px;height:360px;border-style:dashed;animation-duration:26s}
+.ring.r3{width:240px;height:240px;border-color:rgba(255,176,90,.34);animation-duration:16s}
+.hero-card{position:relative;z-index:3;width:min(390px, 100%);padding:28px;border-radius:32px;background:linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 70px rgba(4, 17, 36, .38);backdrop-filter:blur(12px)}
+.hero-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.08), rgba(255,176,90,.35));-webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#e7f0ff;font-size:.78rem;font-weight:800;letter-spacing:.10em;text-transform:uppercase}
+.status{display:inline-flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:#6ff2ac;box-shadow:0 0 18px #6ff2ac}
+.speed-meter{margin:22px 0 8px;position:relative;height:190px;display:grid;place-items:center}
+.gauge{position:absolute;inset:auto 0 0 0;width:100%;height:auto}
+.speed-value{position:relative;text-align:center;line-height:1}
+.speed-value strong{display:block;font-size:4.6rem;letter-spacing:-.08em;font-weight:900}
+.speed-value span{display:block;color:#dfe9f8;font-size:1.08rem;font-weight:700;margin-top:6px}
+.card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.card-stat{padding:14px 10px;background:rgba(255,255,255,.10);border-radius:18px;text-align:center;border:1px solid rgba(255,255,255,.12)}
+.card-stat strong{display:block;font-size:1.02rem;color:#fff}
+.card-stat small{display:block;color:#dce6f8;font-size:.74rem;margin-top:4px}
+.float-pill{position:absolute;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 18px 34px rgba(2, 14, 32, .22);font-size:.82rem;font-weight:800;z-index:4;animation:floatCard 4s ease-in-out infinite}
+.float-pill small{display:block;font-size:.72rem;color:var(--muted);font-weight:600}
+.float-pill .icon{color:var(--orange)}
+.pill-a{top:34px;right:-8px}
+.pill-b{left:-10px;bottom:44px;animation-delay:1s}
+.scroll-down{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#d7e6fb;font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;z-index:3}
+.mouse{width:28px;height:44px;border:2px solid rgba(255,255,255,.45);border-radius:99px;display:grid;place-items:start center;padding-top:7px}
+.mouse span{display:block;width:5px;height:10px;border-radius:99px;background:#ffb05a;animation:wheel 1.5s infinite}
+.quick-band{margin-top:-42px;position:relative;z-index:5}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.quick-card{display:flex;align-items:center;gap:14px;padding:18px;border-radius:22px;background:#fff;box-shadow:var(--shadow);border:1px solid #edf2f8;transition:transform .2s ease, box-shadow .2s ease}
+.quick-card:hover{transform:translateY(-4px);box-shadow:0 24px 54px rgba(10,35,68,.14)}
+.quick-icon{width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg, rgba(255,121,0,.15), rgba(255,155,54,.30));display:grid;place-items:center;color:var(--orange)}
+.quick-text strong{display:block;font-size:1rem}
+.quick-text small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.stats-strip{padding:28px 0;background:linear-gradient(90deg, #fff4e9, #fff, #eef5ff);border-top:1px solid #ffe1c3;border-bottom:1px solid #ebf0f6}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat-box{text-align:center;padding:8px 10px}
+.stat-box strong{display:block;font-size:2rem;font-weight:900;color:var(--orange)}
+.stat-box span{display:block;color:var(--ink);font-weight:700}
+.stat-box small{display:block;color:var(--muted)}
+.plans{background:linear-gradient(180deg, #ffffff 0%, #fff6ed 16%, #f7f9fd 100%)}
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:30px;border-radius:28px;background:#fff;border:1px solid #ebeff6;box-shadow:var(--shadow);overflow:hidden;transition:transform .25s ease, box-shadow .25s ease}
+.plan:hover{transform:translateY(-8px)}
+.plan::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--orange),var(--orange-2),#ffcb8f)}
+.plan.featured{border:1px solid rgba(255,121,0,.35);box-shadow:0 28px 60px rgba(255,121,0,.16)}
+.plan.featured::after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;background:radial-gradient(circle, rgba(255,121,0,.18), rgba(255,121,0,0) 70%);pointer-events:none}
+.plan-badge{position:absolute;top:18px;right:18px;padding:8px 12px;border-radius:999px;background:var(--orange);color:#1f1a11;font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 20px rgba(255,121,0,.22)}
+.plan-name{font-size:.84rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.plan-speed{font-size:clamp(2.8rem,4vw,4.3rem);font-weight:900;letter-spacing:-.08em;line-height:1;color:var(--blue);margin-top:10px}
+.plan-speed span{font-size:1.06rem;letter-spacing:0;font-weight:800}
+.plan-price{font-size:2.6rem;font-weight:900;letter-spacing:-.08em;color:var(--ink);margin:20px 0 8px}
+.plan-price small{font-size:.84rem;color:var(--muted);font-weight:700;letter-spacing:0}
+.plan-desc{min-height:48px}
+.plan ul{list-style:none;padding:18px 0 0;margin:22px 0 26px;border-top:1px solid var(--line);flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start;margin:11px 0;font-size:.92rem;color:var(--ink)}
+.plan li .icon{color:var(--green);margin-top:2px}
+.plan-foot{margin-top:auto}
+.ribbon-box{margin-top:28px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:34px;border-radius:30px;background:linear-gradient(135deg,#0b2544,#103764 56%, #ff7f0b 185%);color:#fff;box-shadow:0 28px 58px rgba(7, 31, 64, .18)}
+.ribbon-box p{color:#d8e7fb;margin-top:12px}
+.ribbon-card{padding:22px;border-radius:22px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16)}
+.ribbon-list{display:grid;gap:12px}
+.ribbon-item{display:flex;gap:10px;align-items:flex-start;color:#eff5ff;font-weight:700}
+.ribbon-item .icon{color:#ffb15d}
+.features{background:#fff}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.feature-card{padding:28px 24px;border-radius:24px;background:linear-gradient(180deg,#fff,#fff8f1);border:1px solid #ffead2;box-shadow:0 14px 38px rgba(255,121,0,.08);transition:transform .22s ease, box-shadow .22s ease}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(255,121,0,.14)}
+.feature-icon{width:60px;height:60px;border-radius:20px;background:linear-gradient(135deg,var(--orange),var(--orange-2));display:grid;place-items:center;color:#fff;margin-bottom:16px;box-shadow:0 16px 28px rgba(255,121,0,.20)}
+.feature-card p{margin-top:8px}
+.coverage{background:linear-gradient(180deg, #fff7ef 0%, #ffffff 100%)}
+.coverage-wrap{display:grid;grid-template-columns:1fr .94fr;gap:28px;align-items:stretch}
+.coverage-copy,.coverage-form{padding:34px;border-radius:30px;background:#fff;box-shadow:var(--shadow);border:1px solid #f1e2d3}
+.coverage-list{display:grid;gap:14px;margin-top:24px}
+.coverage-item{display:flex;gap:12px;align-items:flex-start}
+.coverage-item .icon{color:var(--orange);margin-top:2px}
+.coverage-form label{display:block;color:var(--ink);font-weight:800;margin-bottom:12px}
+.coverage-form input{width:100%;height:58px;padding:0 18px;border-radius:16px;border:1px solid #d9e4ef;background:#fff;font-size:1rem;transition:border-color .2s ease, box-shadow .2s ease}
+.coverage-form input:focus{border-color:#ff9b36;box-shadow:0 0 0 5px rgba(255,121,0,.12);outline:none}
+.coverage-form .btn{width:100%;margin-top:16px}
+.coverage-form p{font-size:.9rem;margin-top:12px}
+.process{background:var(--bg)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{position:relative;padding:26px;border-radius:26px;background:#fff;border:1px solid #e7eef6;box-shadow:var(--shadow)}
+.step-num{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--orange),var(--orange-2));display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.1rem;box-shadow:0 14px 26px rgba(255,121,0,.20);margin-bottom:16px}
+.step p{margin-top:8px}
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:30px;align-items:center}
+.about-card{position:relative;padding:34px;border-radius:30px;background:linear-gradient(145deg,#fff7ef,#ffffff);border:1px solid #ffe6c7;box-shadow:var(--shadow);overflow:hidden}
+.about-card::after{content:"";position:absolute;right:-40px;bottom:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle, rgba(255,121,0,.18), rgba(255,121,0,0) 70%)}
+.about-badge{display:inline-flex;align-items:center;gap:10px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 12px 26px rgba(255,121,0,.10);border:1px solid #ffe8d0;margin-bottom:18px}
+.about-badge .icon{color:var(--orange)}
+.about-points{display:grid;gap:14px;margin-top:20px}
+.about-point{display:flex;gap:12px;align-items:flex-start}
+.about-point .icon{color:var(--orange);margin-top:2px}
+.reviews{background:linear-gradient(180deg,#fff 0%, #fff7ef 100%)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{padding:28px;border-radius:26px;background:#fff;box-shadow:var(--shadow);border:1px solid #ffe7cd;position:relative;overflow:hidden}
+.review::before{content:"”";position:absolute;top:-18px;right:16px;font-size:6rem;color:rgba(255,121,0,.12);font-weight:900;line-height:1}
+.stars{font-size:1.05rem;color:#ff9b36;letter-spacing:2px;margin-bottom:14px}
+.review blockquote{margin:0 0 16px;color:var(--ink);font-weight:600}
+.review cite{font-style:normal;color:var(--muted);font-weight:700}
+.faq{background:#fff}
+.faq-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:28px;align-items:start}
+.faq-side{padding:32px;border-radius:30px;background:linear-gradient(135deg,#0b2443,#15467e);color:#fff;box-shadow:0 26px 60px rgba(6,27,51,.18)}
+.faq-side p{color:#d6e5fb;margin-top:12px}
+.faq-box{display:grid;gap:14px}
+details{background:#fff;border:1px solid #e7eef6;border-radius:20px;padding:0 22px;box-shadow:var(--shadow)}
+summary{list-style:none;cursor:pointer;padding:22px 6px 22px 0;font-weight:800;color:var(--ink);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--orange);font-weight:700}
+details[open] summary::after{content:'–'}
+details p{padding:0 0 22px;font-size:.96rem}
+.cta{padding:0 0 96px;background:#fff}
+.cta-panel{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:center;padding:36px;border-radius:34px;background:linear-gradient(135deg,var(--orange),#ff9330 48%,#ffb768 100%);color:#17130d;box-shadow:0 26px 54px rgba(255,121,0,.22)}
+.cta-panel p{color:#433521;margin-top:10px;font-weight:600}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.footer{background:linear-gradient(180deg,#081b33,#061427);color:#d8e5fb;padding:72px 0 24px}
+.footer-grid{display:grid;grid-template-columns:1.1fr .7fr .8fr .9fr;gap:28px}
+.footer-brand img{width:148px;max-height:58px;object-fit:contain;margin-bottom:12px;filter:drop-shadow(0 6px 18px rgba(255,121,0,.16))}
+.footer h3{font-size:1.05rem;color:#fff;margin-bottom:12px}
+.footer a,.footer p{color:#d2def0}
+.footer-col{display:grid;gap:10px;align-content:start}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:.9rem;flex-wrap:wrap}
+.credit{display:inline-flex;align-items:center;gap:8px}
+.credit img{height:26px}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 16px 12px 14px;border-radius:999px;background:#25d366;color:#fff;font-weight:800;box-shadow:0 16px 34px rgba(37,211,102,.36);animation:pulseFloat 2.4s infinite}
+.wa-float .icon{stroke-width:2.1}
+.mobile-bar{display:none}
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+[data-reveal].visible{opacity:1;transform:none}
+.delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}.delay-3{transition-delay:.24s}.delay-4{transition-delay:.32s}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes floatGlow{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pulseFloat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(13px);opacity:0}}
+@media (max-width: 1080px){
+  .quick-grid,.stats-grid,.feature-grid,.process-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid,.coverage-wrap,.faq-grid,.about-grid,.cta-panel,.ribbon-box{grid-template-columns:1fr}
+  .review-grid,.footer-grid{grid-template-columns:repeat(2,1fr)}
+  .cta-actions{justify-content:flex-start}
+}
+@media (max-width: 900px){
+  .nav{position:absolute;top:82px;left:16px;right:16px;background:#fff;border:1px solid #e8eef6;border-radius:24px;box-shadow:var(--shadow);padding:18px;display:none;flex-direction:column;align-items:flex-start;gap:16px}
+  .nav.open{display:flex}
+  .nav-actions{display:none}
+  .menu-toggle{display:inline-flex}
+  .hero-grid{padding:62px 0 96px;min-height:auto}
+  .hero-visual{order:-1;min-height:430px}
+  .ring.r1{width:400px;height:400px}
+  .ring.r2{width:310px;height:310px}
+  .ring.r3{width:210px;height:210px}
+  .quick-grid,.stats-grid,.plan-grid,.feature-grid,.process-grid,.review-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 640px){
+  .wrap{width:min(100% - 28px, 1200px)}
+  .section{padding:76px 0}
+  .topbar .wrap{justify-content:center}
+  .topbar-group{justify-content:center}
+  .brand img{width:150px}.brand::before{width:150px;height:54px;left:10px}
+  .hero-copy p{font-size:1rem}
+  .hero-card{padding:22px;border-radius:26px}
+  .speed-value strong{font-size:4rem}
+  .card-stats{grid-template-columns:1fr}
+  .float-pill{position:static;margin-top:14px}
+  .hero-visual{display:block;min-height:auto}
+  .ring{display:none}
+  .scroll-down{display:none}
+  .quick-band{margin-top:-22px}
+  .coverage-copy,.coverage-form,.about-card,.faq-side,.cta-panel,.ribbon-box{padding:26px}
+  .footer-grid,.faq-grid,.coverage-wrap,.about-grid{grid-template-columns:1fr}
+  .footer-bottom{justify-content:center;text-align:center}
+  .wa-float span{display:none}
+  .wa-float{width:60px;height:60px;padding:0;justify-content:center;border-radius:50%;right:16px;bottom:86px}
+  .mobile-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;border-radius:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 18px 42px rgba(10,35,68,.18);border:1px solid #e8eef6}
+  .mobile-bar .btn{min-height:48px;padding:10px 12px;font-size:.88rem}
 }
 
-.whatsapp-float:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
-  color: #fff;
-}
+/* V3 - identidade laranja, ilustrações vetoriais e movimento */
+:root{--orange:#ff7900;--orange-2:#ffae54;--shadow:0 16px 46px rgba(18,35,60,.09)}
+html{scroll-padding-top:100px}.topbar{background:#11253f}.topbar .icon{color:#ffaf60}.header{background:rgba(255,255,255,.96)}.brand-fallback{font-size:1.5rem;font-weight:900;color:#104d9b;letter-spacing:-.06em}.brand-fallback span{color:#ef6d00}.brand-fallback small{font-size:.65em}.brand::before{content:"";position:absolute;left:12px;top:50%;transform:translateY(-50%);width:185px;height:64px;border-radius:20px;background:radial-gradient(ellipse at center, rgba(20,105,245,.28) 0%, rgba(20,105,245,.16) 42%, rgba(20,105,245,0) 75%);filter:blur(2px);pointer-events:none;transition:transform .22s ease, opacity .22s ease}.brand:hover img{transform:scale(1.08);filter:drop-shadow(0 0 4px rgba(255,255,255,.9)) drop-shadow(0 0 12px rgba(20,105,245,.55)) drop-shadow(0 0 28px rgba(20,105,245,.6))}.brand:hover::before{transform:translateY(-50%) scale(1.08);opacity:1}.brand:hover{transform:translateY(-1px)}.brand-stack{position:relative;z-index:1}
+.brand-stack{display:flex;flex-direction:column;gap:2px;min-width:0}.brand-city{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:#a14a00;text-transform:uppercase}.hero-brandline{display:inline-flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px 14px;border-radius:18px;background:#ffffff10;border:1px solid #ffffff20;backdrop-filter:blur(6px)}.hero-brandline img{width:148px;max-height:42px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18))}.hero-brandline span{font-size:.86rem;font-weight:800;color:#ffd9b3;letter-spacing:.04em}.brand-strip{padding:18px 0;background:linear-gradient(90deg,#fff0de,#fff7ef,#eef5ff);border-top:1px solid #ffe1c2;border-bottom:1px solid #f1e6da}.brand-strip-grid{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:16px;align-items:center}.brand-strip-main{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #f1dfc8;border-radius:22px;padding:16px 18px;box-shadow:0 12px 28px rgba(255,121,0,.08)}.brand-strip-main img{width:170px;max-height:50px;object-fit:contain}.brand-strip-main strong{display:block;color:#123a62;font-size:1rem}.brand-strip-main small{display:block;color:#6a7889}.brand-mini{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid #edf1f6;box-shadow:0 10px 24px rgba(8,35,68,.07)}.brand-mini img{width:98px;max-height:32px;object-fit:contain}.brand-mini strong{display:block;font-size:.9rem;color:#123a62}.brand-mini small{display:block;color:#6a7889;font-size:.78rem}.footer-brandline{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.05);font-size:.78rem;font-weight:700;color:#ffd19f}.footer-brandline .icon{color:#ff9b36}
+.nav{gap:18px}.nav a:hover{color:#bb4c00}.eyebrow{color:#a64500;background:#fff0dd}.hero .eyebrow{background:#ffffff12;color:#ffd6a6;border:1px solid #ffbc7b40}.hero{background:radial-gradient(ellipse at 91% 44%,#c64c05 0%,#663519 29%,transparent 65%),linear-gradient(120deg,#071a33 0%,#0c284b 66%,#14213b 100%)}.hero-grid{grid-template-columns:1.02fr .98fr;min-height:600px;padding:60px 0 84px;gap:20px}.hero-copy h1{font-size:clamp(2.65rem,5.5vw,5.15rem);letter-spacing:-.055em}.hero-copy h1 span{display:block;color:#ffad58}.hero-copy p{max-width:535px}.hero-note{display:block;color:#c5d2e4;margin-top:12px;font-size:.75rem}.hero-visual{min-height:450px;display:grid;place-items:center;isolation:isolate}.rocket-art{width:min(100%,550px);height:auto;overflow:visible;filter:drop-shadow(0 20px 20px #110a143d)}.rocket-float{animation:rocket-float 4s ease-in-out infinite}.exhaust{transform-origin:0 108px;animation:exhaust .7s ease-in-out infinite alternate}.twinkle{animation:twinkle 2.5s ease-in-out infinite alternate}.speed-lines{animation:speed-lines 1.6s linear infinite}.orbit-art{animation:orbit-art 26s linear infinite;transform-origin:292px 246px}.launch-offer{position:absolute;left:1%;bottom:5%;padding:17px 22px;border-radius:20px;background:#fff;color:#102a46;box-shadow:0 20px 45px #071a3355;min-width:210px;border-top:4px solid #ff7900;animation:offer-float 5s ease-in-out infinite;z-index:3}.launch-kicker{font-size:.64rem;font-weight:900;letter-spacing:.09em;display:flex;gap:8px;align-items:center;color:#874000}.live-dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:#ff7900;box-shadow:0 0 0 4px #ff790024;flex:none;animation:dot 2s infinite}.launch-speed{font-size:3.1rem;font-weight:900;letter-spacing:-.07em;line-height:1.07;color:#124d9c}.launch-speed small{font-size:.9rem;letter-spacing:0}.launch-price{font-size:1rem;font-weight:800}.launch-price strong{font-size:1.7rem;letter-spacing:-.06em}.launch-price small{font-weight:500;color:#62748a}.launch-link{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;color:#a84500;margin-top:4px}.rocket-label{position:absolute;right:1%;top:10%;background:#12243fbb;border:1px solid #ffffff33;border-radius:999px;color:#fff;padding:8px 13px;display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:750}.rocket-label .icon{color:#ffae54}.scroll-down{bottom:20px}.quick-band{margin-top:-30px;padding-bottom:24px}.quick-card{padding:17px;gap:10px}.quick-icon{flex:none;color:#a84500}.quick-text small{line-height:1.3}.stats-strip{background:#fff4e8;border-color:#ffe3c7}.stat-box strong{color:#b84c00}.stat-box strong,.plan-speed{font-variant-numeric:tabular-nums}.plan{padding:34px 28px 28px}.plan.featured{border:2px solid #ff7900;box-shadow:0 20px 55px #ff790024;background:linear-gradient(#fff8ee,#fff 38%)}.plan-badge{top:12px;right:12px;font-size:.65rem}.plan-name{padding-right:0}.featured .plan-name{padding-top:22px}.plan-speed{color:#124d9c}.featured .plan-speed{color:#b84c00}.plan-foot .btn{width:100%;position:relative;z-index:1}.btn-primary{position:relative;overflow:hidden;background:linear-gradient(120deg,#ff7900,#ffac52);color:#211509}.btn-primary:after{content:"";position:absolute;top:0;left:-65%;width:35%;height:100%;background:linear-gradient(90deg,transparent,#ffffff75,transparent);transform:skewX(-20deg);animation:shine 5.8s ease-in-out infinite;pointer-events:none}.comparison{margin:24px 0 0;padding:0 20px;box-shadow:none}.comparison summary{padding-right:22px}.compare-scroll{overflow-x:auto;padding-bottom:18px}.comparison table{width:100%;border-collapse:collapse;min-width:470px;font-size:.88rem;text-align:center}.comparison th,.comparison td{padding:12px 10px;border-bottom:1px solid #eee5dc}.comparison th:first-child{text-align:left}.comparison thead th{background:#fff1e2;color:#8f3900}.plan-terms{font-size:.78rem;text-align:center;margin-top:16px}.helper{background:#fff5e9;padding:72px 0}.helper-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:54px;align-items:center}.mascot-panel{position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff6e7,#ffb35b);border:1px solid #ffd09b;border-radius:36px;min-height:350px;padding:20px;overflow:hidden;box-shadow:0 20px 50px #ce5a0015}.mascot-caption{z-index:1;padding:10px 16px;background:white;border-radius:999px;font-size:.8rem;font-weight:750;color:#65300e;display:flex;gap:8px;align-items:center}.mascot-art{width:100%;max-width:390px;display:block}.mascot-float{animation:mascot-float 4s ease-in-out infinite}.mascot-wave{transform-origin:267px 184px;animation:wave 3.4s ease-in-out infinite}.mascot-eyes{transform-origin:215px 122px;animation:blink 6s infinite}.mascot-sparks{animation:twinkle 2s alternate infinite}.helper-content>p{margin:16px 0 22px}.use-options{display:grid;gap:9px}.use-options button{background:#fff;border:1px solid #e8d5c1;border-radius:12px;color:#18324d;text-align:left;padding:12px 16px;font-weight:700;cursor:pointer}.use-options button[aria-pressed=true]{border-color:#ef7800;background:#ffe4c3;color:#7f3000;box-shadow:inset 4px 0 #ef7800}.suggestion{background:#fff;border:1px solid #e9d8c6;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px;margin-top:16px}.suggestion small,.suggestion span{display:block;color:#62748a;font-size:.85rem}.suggestion strong{display:block;color:#124d9c;font-size:1.75rem;line-height:1.3}.helper-note{color:#65584b;display:block;margin-top:10px;font-size:.77rem}.feature-card{position:relative;overflow:hidden}.feature-card:after{content:"";position:absolute;right:-24px;top:-30px;width:100px;height:100px;border:1px solid #ffc58e;border-radius:50%;box-shadow:0 0 0 15px #ffab5010,0 0 0 30px #ffab500a;pointer-events:none}.feature-icon{color:#fff;background:linear-gradient(135deg,#c94f00,#f77900)}.feature-card:hover .feature-icon{animation:icon-hop .5s ease}.coverage-copy{background:linear-gradient(150deg,#fff,#fff0dd)}.coverage-form{display:flex;flex-direction:column;justify-content:center}.process-grid{position:relative}.step-num{background:linear-gradient(135deg,#c94f00,#f77900)}.faq-side{background:linear-gradient(135deg,#0b2443,#15467e)}.faq-side .eyebrow{color:#ffdaaf!important}.faq-box summary{padding-right:25px}.faq-box a{color:#0052cc;text-decoration:underline}.footer{margin-top:20px;border-top:5px solid #ff7900}.social{display:inline-flex;align-items:center;gap:8px;margin-top:14px}.social .icon{color:#ff9b36}.wa-float{color:#102f1d;background:#30d66f}.wa-float span{color:#102f1d}.mobile-bar .btn{white-space:nowrap}.skip{position:fixed;left:15px;top:-100px;background:#fff;color:#123a62;padding:12px;z-index:100}.skip:focus{top:12px}
+[data-reveal]{opacity:1;transform:none}.js-reveal [data-reveal]{opacity:0;transform:translateY(22px)}.js-reveal [data-reveal].visible{opacity:1;transform:none}.js-reveal .plan.visible:hover{transform:translateY(-7px)}
+@keyframes rocket-float{0%,100%{transform:translate(-3px,5px)}50%{transform:translate(4px,-9px)}}@keyframes exhaust{from{transform:scaleY(.8)}to{transform:scaleY(1.1)}}@keyframes twinkle{from{opacity:.4}to{opacity:1}}@keyframes speed-lines{0%{transform:translate(17px,-12px);opacity:0}30%{opacity:.7}100%{transform:translate(-27px,20px);opacity:0}}@keyframes orbit-art{to{transform:rotate(360deg)}}@keyframes offer-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes dot{50%{box-shadow:0 0 0 7px #ff790000}}@keyframes shine{0%,65%{left:-65%}90%,100%{left:135%}}@keyframes mascot-float{50%{transform:translateY(-7px)}}@keyframes wave{0%,100%,70%{transform:rotate(0)}20%,45%{transform:rotate(8deg)}32%,58%{transform:rotate(-6deg)}}@keyframes blink{0%,43%,48%,100%{transform:scaleY(1)}45%,46%{transform:scaleY(.15)}}@keyframes icon-hop{50%{transform:translateY(-5px) rotate(-5deg)}}
+@media(max-width:1100px){.nav{gap:12px}.nav-inner{gap:12px}.nav-actions .btn{padding:9px 11px}.brand img{width:160px}.brand::before{width:160px;height:58px}.hero-grid{grid-template-columns:1fr 1fr;min-height:540px}.hero-visual{min-height:390px}.launch-offer{min-width:175px;padding:12px 15px}.launch-speed{font-size:2.6rem}.helper-grid{gap:30px}}
+@media(max-width:1000px){.nav{position:absolute;top:82px;left:14px;right:14px;display:none;flex-direction:column;align-items:stretch;gap:0;padding:12px;background:#fff;border:1px solid #e6edf5;border-radius:18px;box-shadow:var(--shadow)}.nav.open{display:flex}.nav a{padding:12px}.nav a:after{display:none}.nav-actions{display:none}.menu-toggle{display:flex}.plan-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.plan{padding:28px 16px}.hero-grid{gap:14px}}
+@media(max-width:780px){.hero-grid{grid-template-columns:1fr;min-height:auto;padding:42px 0 48px;gap:12px}.hero-visual{order:0;min-height:0;display:grid;max-width:480px;width:100%;margin:auto}.rocket-art{width:100%}.hero-copy h1{font-size:clamp(2.65rem,8.4vw,4.1rem)}.hero-copy p{margin:16px 0 22px}.hero-badges{margin-top:17px;gap:7px}.hero-badge{padding:8px 10px;font-size:.78rem}.scroll-down{display:none}.launch-offer{left:0;bottom:1%}.rocket-label{top:5%;right:0}.quick-band{margin-top:-20px}.quick-grid,.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick-card{padding:11px;gap:8px;border-radius:16px}.quick-icon{width:40px;height:40px;border-radius:12px}.quick-text strong{font-size:.83rem}.quick-text small{font-size:.73rem}.plan-grid,.helper-grid{grid-template-columns:1fr;gap:18px}.plan{padding:26px}.featured .plan-name{padding-top:0}.helper{padding:56px 0}.mascot-panel{min-height:0;padding:14px;max-width:460px;width:100%;margin:auto}.mascot-art{max-width:300px}.suggestion{flex-wrap:wrap}.suggestion .btn{width:100%}.section{padding:55px 0}.section-head{margin-bottom:28px}.section-head p{font-size:.96rem}.feature-grid,.process-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feature-card,.step{padding:20px 15px}.feature-card p,.step p{font-size:.88rem}.footer{margin-top:0}}
+@media(max-width:640px){.topbar .wrap{min-height:30px}.topbar-group:first-child .topbar-item:nth-child(2),.topbar-group:last-child{display:none}.nav-inner{min-height:68px}.nav{top:68px}.hero-copy .eyebrow{font-size:.65rem;padding:7px 10px}.hero-actions .btn{flex:1;font-size:.84rem;padding:12px 11px;min-height:48px}.hero-badges{flex-wrap:wrap}.launch-offer{min-width:148px;padding:10px 12px;border-radius:15px}.launch-kicker{font-size:.55rem}.launch-speed{font-size:2.25rem}.launch-speed small{font-size:.7rem}.launch-price strong{font-size:1.35rem}.launch-link{font-size:.7rem}.rocket-label{font-size:.65rem;padding:7px 9px}.rocket-label .icon{width:15px;height:15px}.footer{padding-bottom:104px}.quick-card{min-width:0}.stat-box strong{font-size:1.7rem}.stat-box span{font-size:.85rem}.stat-box small{font-size:.73rem}.wa-float{bottom:90px}.feature-card,.step{border-radius:18px}.feature-card h3,.step h3{font-size:1.05rem}.coverage-copy,.coverage-form,.faq-side,.about-card{padding:22px}.mobile-bar{bottom:max(10px,env(safe-area-inset-bottom));left:10px;right:10px}.mobile-bar .btn{font-size:.81rem}}@media(max-width:980px){.brand-strip-grid{grid-template-columns:1fr}.brand-strip-main,.brand-mini{justify-content:flex-start}}@media(max-width:640px){.brand-city{font-size:.64rem}.brand-stack{gap:0}.hero-brandline{padding:8px 10px;gap:8px}.hero-brandline img{width:118px;max-height:35px}.hero-brandline span{font-size:.72rem}.brand-strip-main{padding:14px}.brand-strip-main img{width:145px}.brand-mini img{width:88px}}
+@media(max-width:355px){.hero-actions .btn{flex-basis:100%}.quick-grid,.feature-grid,.process-grid{grid-template-columns:1fr}.launch-offer{min-width:130px}.rocket-label{right:0;top:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js-reveal [data-reveal]{opacity:1;transform:none}}
 
-/* Animação pulsante, agora centralizada */
-.whatsapp-float::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  box-shadow: 0 0 0 rgba(37, 211, 102, 0.6);
-  animation: pulse 2.4s infinite;
-  z-index: -1;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(0.9);
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
-    opacity: 0.9;
-  }
-  70% {
-    transform: scale(1.6);
-    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.6);
-    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
-    opacity: 0;
-  }
-}
+@media(max-width:640px){.hero-grid{padding:28px 0 38px;gap:5px}.hero-copy h1{font-size:clamp(2.25rem,8.7vw,3.1rem);line-height:1.04}.hero-copy .eyebrow{margin-bottom:12px}.hero-copy p{font-size:.95rem;line-height:1.5;margin:14px 0 18px}.hero-actions{gap:8px}.hero-actions .btn{min-height:46px;font-size:.79rem;padding:10px 8px;white-space:nowrap}.hero-badges{gap:6px;margin-top:12px}.hero-badge{padding:6px 8px;font-size:.69rem;gap:5px}.hero-badge .icon{width:16px;height:16px}.hero-note{margin-top:6px;font-size:.69rem}.hero-visual{max-width:360px;margin-top:0}.rocket-label{top:5%}.launch-offer{bottom:4%}}
+@media(max-width:355px){.hero-actions .btn{flex-basis:auto}.hero-actions .btn .icon{width:15px;height:15px}.hero-badge{font-size:.65rem}.rocket-label{top:1%}}
 </style>
-
-<a
-  class="whatsapp-float"
-  href="https://wa.me/5587981401709?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20planos."
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Fale conosco pelo WhatsApp"
->
-  <i class="fab fa-whatsapp"></i>
+</head>
+<body><a class="skip" href="#inicio">Pular para o conteúdo</a>
+<svg height="0" style="position:absolute" width="0">
+<symbol id="i-menu" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+<symbol id="i-close" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></symbol>
+<symbol id="i-arrow" viewbox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"></path></symbol>
+<symbol id="i-wa" viewbox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3.5 20l1.2-4.1a8.5 8.5 0 1 1 15.8-4.4Z"></path><path d="M8.5 7.8c-.7.1-1.3.7-1.3 1.5 0 3.2 4.2 7.4 7.4 7.4.8 0 1.4-.6 1.5-1.3l.1-.8-2.6-1.3-1.1 1.1a9.3 9.3 0 0 1-3.1-3.1l1.1-1.1-1.3-2.6Z"></path></symbol>
+<symbol id="i-bill" viewbox="0 0 24 24"><path d="M8 3h10v18l-3-2-2 2-2-2-3 2V3Z"></path><path d="M10 8h5M10 12h5"></path></symbol>
+<symbol id="i-wifi" viewbox="0 0 24 24"><path d="M2.5 8.5a15 15 0 0 1 19 0M5.5 12a10.3 10.3 0 0 1 13 0M8.7 15.5a5.7 5.7 0 0 1 6.6 0"></path><path d="M12 19h.01"></path></symbol>
+<symbol id="i-headset" viewbox="0 0 24 24"><path d="M4 13a8 8 0 1 1 16 0"></path><path d="M4 13v5a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2Zm16 0v5a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2Z"></path></symbol>
+<symbol id="i-tv" viewbox="0 0 24 24"><path d="M3 6h18v12H3z"></path><path d="M8 20h8"></path></symbol>
+<symbol id="i-bolt" viewbox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 8-11h-6l1-9Z"></path></symbol>
+<symbol id="i-check" viewbox="0 0 24 24"><path d="m5 12 5 5L20 7"></path></symbol>
+<symbol id="i-clock" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6l4 2"></path></symbol>
+<symbol id="i-home" viewbox="0 0 24 24"><path d="m3 11 9-7 9 7"></path><path d="M5 10v10h14V10"></path></symbol>
+<symbol id="i-pin" viewbox="0 0 24 24"><path d="M12 21s6-4.7 6-10a6 6 0 1 0-12 0c0 5.3 6 10 6 10Z"></path><circle cx="12" cy="11" r="2.5"></circle></symbol>
+<symbol id="i-star" viewbox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"></path></symbol>
+<symbol id="i-shield" viewbox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.4 8.6-7 10-3.6-1.4-7-5-7-10V6l7-3Z"></path></symbol>
+<symbol id="i-instagram" viewbox="0 0 24 24"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></symbol>
+</svg>
+<div class="topbar">
+<div class="wrap">
+<div class="topbar-group">
+<div class="topbar-item"><svg class="icon"><use href="#i-pin"></use></svg> Petrolina-PE e região</div>
+<div class="topbar-item"><svg class="icon"><use href="#i-clock"></use></svg> Instalação em até 24h (se viável)</div>
+</div>
+<div class="topbar-group">
+<a class="topbar-item" href="tel:+5587981230707"><svg class="icon"><use href="#i-headset"></use></svg> (87) 98123-0707</a>
+<a class="topbar-item" href="https://wa.me/5587981401709"><svg class="icon"><use href="#i-wa"></use></svg> Atendimento via WhatsApp</a>
+</div>
+</div>
+</div>
+<header class="header">
+<div class="wrap nav-inner">
+<a aria-label="FIBRANET.COM" class="brand" href="#inicio">
+<img alt="Logomarca FIBRANET.COM" onerror="this.hidden=true;this.nextElementSibling.hidden=false" src="https://i.imgur.com/YlmPqhI.png"/>
+<span class="brand-fallback" hidden="">FIBRA<span>NET</span><small>.COM</small></span>
+<span class="brand-stack"><span style="font-weight:900;color:#123a62;line-height:1">FIBRANET.COM</span><span class="brand-city">Petrolina-PE</span></span></a>
+<nav class="nav" id="menu">
+<a href="#inicio">Início</a>
+<a href="#planos">Planos</a>
+<a href="#beneficios">Benefícios</a>
+<a href="#cobertura">Cobertura</a>
+<a href="#sobre">Sobre</a>
+<a href="#duvidas">Dúvidas</a>
+<a href="#contato">Contato</a>
+</nav>
+<div class="nav-actions">
+<a class="btn btn-secondary" href="https://fibranetpetrolina.sgp.net.br/accounts/central/login" rel="noopener noreferrer" target="_blank">2ª via</a>
+<a class="btn btn-primary" href="cadastro.html" rel="noopener noreferrer" target="_blank">Faça seu cadastro</a>
+</div>
+<button aria-controls="menu" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menu-toggle">
+<svg class="icon"><use href="#i-menu"></use></svg>
+</button>
+</div>
+</header>
+<main>
+<section class="hero" id="inicio">
+<div class="wrap hero-grid">
+<div class="hero-copy" data-reveal=""><div class="eyebrow">FIBRANET.COM • Fibra óptica em Petrolina-PE e região</div><h1>Decole com uma internet <span>de outro nível.</span></h1><p><strong style="color:#fff">FIBRANET.COM</strong> é a sua internet fibra óptica em <strong style="color:#ffd9b3">Petrolina-PE</strong>, ideal para jogar, assistir, trabalhar e conectar toda a família.</p><div class="hero-actions"><a class="btn btn-primary" href="#planos">Ver planos <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="btn btn-dark" href="https://wa.me/5587981401709" rel="noopener noreferrer" target="_blank"><svg class="icon"><use href="#i-wa"></use></svg> Falar no WhatsApp</a></div><div class="hero-badges"><span class="hero-badge"><svg class="icon"><use href="#i-wifi"></use></svg> Wi-Fi em comodato</span><span class="hero-badge"><svg class="icon"><use href="#i-clock"></use></svg> Instalação em até 24h*</span></div><small class="hero-note">*Sujeita à viabilidade técnica.</small></div>
+<div class="hero-visual" data-reveal=""><svg aria-label="Foguete laranja e branco em lançamento, representando a velocidade da fibra óptica" class="rocket-art" role="img" viewbox="0 0 560 500" xmlns="http://www.w3.org/2000/svg">
+<defs><lineargradient id="r-body" x1="0" x2="1" y1="0" y2=".4"><stop stop-color="#fff"></stop><stop offset=".56" stop-color="#f0f5ff"></stop><stop offset="1" stop-color="#9db7df"></stop></lineargradient><lineargradient id="r-orange" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffca80"></stop><stop offset=".45" stop-color="#ff8a17"></stop><stop offset="1" stop-color="#e54b00"></stop></lineargradient><lineargradient id="r-glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6dc7ff"></stop><stop offset=".48" stop-color="#195dae"></stop><stop offset="1" stop-color="#081b33"></stop></lineargradient><lineargradient id="r-fire" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff4b0"></stop><stop offset=".36" stop-color="#ffbd40"></stop><stop offset="1" stop-color="#ff5800" stop-opacity="0"></stop></lineargradient><radialgradient id="r-halo"><stop stop-color="#ff9a3a" stop-opacity=".44"></stop><stop offset="1" stop-color="#ff7900" stop-opacity="0"></stop></radialgradient></defs>
+<circle cx="320" cy="223" fill="url(#r-halo)" r="218"></circle><g class="orbit-art" fill="none" stroke="#ffb879" stroke-opacity=".33"><ellipse cx="292" cy="246" rx="238" ry="139" stroke-dasharray="5 14" transform="rotate(-28 292 246)"></ellipse><ellipse cx="292" cy="246" rx="206" ry="185" stroke="#ffffff" stroke-opacity=".13"></ellipse><circle cx="490" cy="234" fill="#ffd38b" r="6" stroke="none"></circle><circle cx="115" cy="126" fill="#fff" r="4" stroke="none"></circle></g>
+<g class="speed-lines" opacity=".7" stroke="#ffae62" stroke-linecap="round" stroke-width="3"><path d="M61 318l90-66M40 394l92-67M354 389l67-48M405 430l74-53"></path><path d="M64 220l42-30M435 102l51-37" opacity=".45"></path></g>
+<g class="twinkle" fill="#ffe0aa"><path d="M105 74l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM490 135l4 9 9 4-9 4-4 9-4-9-9-4 9-4zM448 360l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"></path><circle cx="75" cy="276" r="3"></circle><circle cx="456" cy="62" r="3"></circle></g>
+<g class="rocket-float"><g transform="translate(289 228) rotate(38)">
+<g class="exhaust"><path d="M-35 108Q-51 155 0 245Q52 155 35 108Z" fill="url(#r-fire)"></path><path d="M-17 113Q-24 148 0 191Q25 149 17 113Z" fill="#fff4b6"></path><path d="M-27 131l-12 37M29 135l11 28" stroke="#ffab50" stroke-linecap="round" stroke-width="5"></path></g>
+<path d="M-50 21Q-112 55-103 121L-47 86ZM50 21Q112 55 103 121L47 86Z" fill="url(#r-orange)" stroke="#ffbd79" stroke-width="2"></path><path d="M-37 89h74l-9 30h-56Z" fill="#213d60" stroke="#93accd" stroke-width="2"></path><path d="M0-165Q-75-115-65-13L-47 89Q0 105 47 89L65-13Q75-115 0-165Z" fill="url(#r-body)" stroke="#fff" stroke-width="2"></path><path d="M0-165Q-44-134-58-91Q0-109 58-91Q44-134 0-165Z" fill="url(#r-orange)"></path><path d="M-57-91Q0-108 57-91" fill="none" stroke="#d95608" stroke-width="3"></path><path d="M-55 61Q0 79 55 61L47 89Q0 105-47 89Z" fill="url(#r-orange)"></path><path d="M-43-69Q-58-27-45 27" fill="none" opacity=".75" stroke="#fff" stroke-linecap="round" stroke-width="7"></path>
+<circle cy="-32" fill="#d77820" r="39"></circle><circle cy="-32" fill="url(#r-glass)" r="32" stroke="#fff5dd" stroke-width="4"></circle><path d="M-20-43Q-14-56 2-56" fill="none" stroke="#c5ebff" stroke-linecap="round" stroke-width="5"></path><path d="M-15 17h30l-15 24z" fill="#ff7900"></path><path d="M0 43v31" stroke="#d85a00" stroke-linecap="round" stroke-width="4"></path>
+</g></g></svg><a class="launch-offer" href="#planos"><span class="launch-kicker"><span class="live-dot"></span> PLANO EM DESTAQUE</span><div class="launch-speed">440 <small>MEGA</small></div><div class="launch-price">R$ <strong>79,90</strong><small>/mês</small></div><span class="launch-link">Ver oferta <svg class="icon"><use href="#i-arrow"></use></svg></span></a><div class="rocket-label"><svg class="icon"><use href="#i-bolt"></use></svg> Planos de até 1 Giga</div></div>
+</div>
+<div class="scroll-down">
+<span>Role para baixo</span>
+<div class="mouse"><span></span></div>
+</div>
+</section>
+<section class="quick-band">
+<div class="wrap quick-grid">
+<a class="quick-card" data-reveal="" href="#planos">
+<div class="quick-icon"><svg class="icon"><use href="#i-wifi"></use></svg></div>
+<div class="quick-text"><strong>Conheça os planos</strong><small>Escolha a velocidade ideal</small></div>
 </a>
-
-
-
-
-
+<a class="quick-card" data-reveal="" href="https://fibranetpetrolina.sgp.net.br/accounts/central/login" rel="noopener noreferrer" target="_blank">
+<div class="quick-icon"><svg class="icon"><use href="#i-bill"></use></svg></div>
+<div class="quick-text"><strong>2ª via da fatura</strong><small>Acesse a central do assinante</small></div>
+</a>
+<a class="quick-card" data-reveal="" href="cadastro.html" rel="noopener noreferrer" target="_blank">
+<div class="quick-icon"><svg class="icon"><use href="#i-home"></use></svg></div>
+<div class="quick-text"><strong>Faça seu cadastro</strong><small>Solicite sua instalação</small></div>
+</a>
+<a class="quick-card" data-reveal="" href="#cobertura">
+<div class="quick-icon"><svg class="icon"><use href="#i-pin"></use></svg></div>
+<div class="quick-text"><strong>Consultar cobertura</strong><small>Veja se atendemos seu bairro</small></div>
+</a>
+</div>
+</section>
+<section class="stats-strip">
+<div class="wrap stats-grid">
+<div class="stat-box" data-reveal=""><strong>600</strong><span>Mega de velocidade</span><small>Maior velocidade anunciada</small></div>
+<div class="stat-box" data-reveal=""><strong>24h</strong><span>Prazo estimado</span><small>Instalação se houver viabilidade</small></div>
+<div class="stat-box" data-reveal=""><strong>3</strong><span>Planos principais</span><small>Para perfis diferentes</small></div>
+<div class="stat-box" data-reveal=""><strong>2020</strong><span>Desde</span><small>Atuando em Petrolina-PE e região</small></div>
+</div>
+</section>
+<section class="section plans" id="planos">
+<div class="wrap">
+<div class="section-head" data-reveal="">
+<div class="eyebrow">Internet para todos os estilos</div>
+<h2>Escolha o plano certo para sua casa.</h2>
+<p>Escolha a velocidade que combina com sua rotina e conecte-se com a Fibranet.</p>
+</div>
+<div class="plan-grid">
+<article class="plan" data-reveal="">
+<div class="plan-name">Plano Básico</div>
+<div class="plan-speed">100 <span>MEGA</span></div>
+<div class="plan-price">R$ 59,90 <small>/mês</small></div>
+<p class="plan-desc">Perfeito para navegação, redes sociais e uso diário.</p>
+<ul>
+<li><svg class="icon"><use href="#i-check"></use></svg> Instalação em até 24h (se viável)</li>
+<li><svg class="icon"><use href="#i-check"></use></svg> Wi-Fi incluso em comodato</li>
+<li><svg class="icon"><use href="#i-check"></use></svg> Suporte 24h</li>
+</ul>
+<div class="plan-foot">
+<a class="btn btn-secondary" href="https://wa.me/5587981401709?text=Ol%C3%A1%21+Gostaria+de+assinar+o+plano+B%C3%A1sico+de+100+MEGA." rel="noopener noreferrer" target="_blank">Assinar plano</a>
+</div>
+</article>
+<article class="plan featured" data-reveal="">
+<div class="plan-badge">Em destaque</div>
+<div class="plan-name">Plano Popular</div>
+<div class="plan-speed">440 <span>MEGA</span></div>
+<div class="plan-price">R$ 79,90 <small>/mês</small></div>
+<p class="plan-desc">Excelente custo-benefício para famílias conectadas.</p>
+<ul>
+<li><svg class="icon"><use href="#i-check"></use></svg> Instalação em até 24h (se viável)</li>
+<li><svg class="icon"><use href="#i-check"></use></svg> Wi-Fi incluso em comodato</li>
+<li><svg class="icon"><use href="#i-check"></use></svg> Suporte 24h</li>
+<li><svg class="icon"><use href="#i-check"></use></svg> App de filmes e séries</li>
+</ul>
+<div class="plan-foot">
+<a class="btn btn-primary" href="https://wa.me/5587981401709?text=Ol%C3%A1%21+Gostaria+de+assinar+o+plano+Popular+de+440+MEGA." rel="noopener noreferrer" target="_blank">Assinar plano</a>
+</div>
+</article>
+<article class="plan" data-reveal="">
+<div class="plan-name">Plano Família</div>
+<div class="plan-speed">600 <span>MEGA</span></div>
+<div class="plan-price">R$ 99,90 <small>/mês</small></div>
+<p class="plan-desc">Mais desempenho para casas com muitos dispositivos conectados.</p>
+<ul>
+<li><svg class="icon"><use href="#i-check"></use></svg> Instalação em até 24h (se viável)</li>
+<li><svg class="icon"><use href="#i-check"></use></svg> Wi-Fi incluso em comodato</li>
+<li><svg class="icon"><use href="#i-check"></use></svg> Atendimento preferencial</li>
+<li><svg class="icon"><use href="#i-check"></use></svg> App de filmes e séries</li>
+<li><svg class="icon"><use href="#i-check"></use></svg> Roteador extra (se necessário)</li>
+</ul>
+<div class="plan-foot">
+<a class="btn btn-secondary" href="https://wa.me/5587981401709?text=Ol%C3%A1%21+Gostaria+de+assinar+o+plano+Fam%C3%ADlia+de+600+MEGA." rel="noopener noreferrer" target="_blank">Assinar plano</a>
+</div>
+</article>
+</div><details class="comparison" data-reveal=""><summary>Compare todos os planos lado a lado</summary><div aria-label="Tabela de comparação" class="compare-scroll" role="region" tabindex="0"><table><thead><tr><th scope="col">Benefícios</th><th scope="col">100 Mega</th><th scope="col">440 Mega</th><th scope="col">600 Mega</th></tr></thead><tbody><tr><th scope="row">Mensalidade</th><td>R$ 59,90</td><td>R$ 79,90</td><td>R$ 99,90</td></tr><tr><th scope="row">Wi-Fi em comodato</th><td>Sim</td><td>Sim</td><td>Sim</td></tr><tr><th scope="row">App de filmes e séries</th><td>—</td><td>Sim</td><td>Sim</td></tr><tr><th scope="row">Atendimento preferencial</th><td>—</td><td>—</td><td>Sim</td></tr><tr><th scope="row">Roteador extra (se necessário)</th><td>—</td><td>—</td><td>Sim</td></tr></tbody></table></div></details><p class="plan-terms">Instalação sujeita à viabilidade técnica. Equipamentos em comodato conforme as condições do contrato.</p>
+</div>
+</section><section class="section helper" id="encontre"><div class="wrap helper-grid"><div class="mascot-panel" data-reveal=""><div class="mascot-caption"><span class="live-dot"></span> Oi! Vamos escolher seu plano?</div><svg aria-label="Mascote robô da Fibranet acenando" class="mascot-art" role="img" viewbox="0 0 420 330" xmlns="http://www.w3.org/2000/svg"><defs><lineargradient id="m-body" x1="0" x2="1" y2="1"><stop stop-color="#fff"></stop><stop offset="1" stop-color="#c7d9ef"></stop></lineargradient><lineargradient id="m-face" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#154b80"></stop><stop offset="1" stop-color="#071b33"></stop></lineargradient><lineargradient id="m-orange"><stop stop-color="#ffb45b"></stop><stop offset="1" stop-color="#ff7900"></stop></lineargradient></defs><ellipse cx="210" cy="302" fill="#863d17" opacity=".12" rx="113" ry="14"></ellipse><circle cx="213" cy="160" fill="#fff" opacity=".58" r="137"></circle><g class="mascot-sparks" fill="#ff7900"><path d="M55 92l5 10 10 5-10 5-5 10-5-10-10-5 10-5zM343 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"></path><circle cx="65" cy="222" r="5"></circle><circle cx="367" cy="200" r="4"></circle></g><g class="mascot-float"><path d="M194 238l-11 43M232 238l11 43" stroke="#173b61" stroke-linecap="round" stroke-width="22"></path><rect fill="url(#m-orange)" height="25" rx="12" width="48" x="157" y="267"></rect><rect fill="url(#m-orange)" height="25" rx="12" width="48" x="226" y="267"></rect><path d="M154 185Q111 187 101 226" fill="none" stroke="#173b61" stroke-linecap="round" stroke-width="18"></path><circle cx="100" cy="230" fill="url(#m-orange)" r="17"></circle><g class="mascot-wave"><path d="M267 184Q314 184 332 133" fill="none" stroke="#173b61" stroke-linecap="round" stroke-width="18"></path><rect fill="url(#m-orange)" height="44" rx="16" width="34" x="318" y="99"></rect><path d="M327 108l-5-18M339 108l4-20" stroke="#ff9c36" stroke-linecap="round" stroke-width="8"></path></g><rect fill="url(#m-body)" height="88" rx="39" stroke="#fff" stroke-width="3" width="130" x="150" y="166"></rect><rect fill="url(#m-orange)" height="41" rx="15" width="70" x="180" y="188"></rect><path d="M196 204q19-16 38 0m-29 7q10-8 20 0m-10 6h.1" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4"></path><path d="M215 61V35" stroke="#173b61" stroke-linecap="round" stroke-width="7"></path><circle cx="215" cy="29" fill="url(#m-orange)" r="12"></circle><rect fill="url(#m-body)" height="113" rx="46" stroke="#fff" stroke-width="4" width="192" x="119" y="74"></rect><rect fill="url(#m-face)" height="83" rx="34" width="164" x="133" y="88"></rect><rect fill="url(#m-orange)" height="47" rx="9" width="19" x="104" y="107"></rect><rect fill="url(#m-orange)" height="47" rx="9" width="19" x="307" y="107"></rect><g class="mascot-eyes" fill="none" stroke="#7ee9ff" stroke-linecap="round" stroke-width="9"><path d="M171 122q11-15 22 0M237 122q11-15 22 0"></path></g><path d="M199 142q16 15 32 0" fill="none" stroke="#ffb65c" stroke-linecap="round" stroke-width="5"></path></g></svg></div><div class="helper-content" data-reveal=""><div class="eyebrow">Encontre sua velocidade</div><h2>Qual internet combina com você?</h2><p>Selecione como costuma usar a internet e veja uma sugestão de plano para sua casa.</p><div aria-label="Perfil de uso" class="use-options" role="group"><button aria-pressed="false" data-plan="100" type="button">Redes sociais e estudos</button><button aria-pressed="true" data-plan="440" type="button">Filmes, jogos e família</button><button aria-pressed="false" data-plan="600" type="button">Muitos aparelhos conectados</button></div><div aria-live="polite" class="suggestion"><div><small>Sugestão para seu perfil</small><strong id="suggest-name">440 Mega</strong><span id="suggest-price">R$ 79,90/mês</span></div><a class="btn btn-primary" href="https://wa.me/5587981401709?text=Ol%C3%A1%21+Gostaria+de+assinar+o+plano+Popular+de+440+Mega." id="suggest-link" rel="noopener noreferrer" target="_blank">Quero esse plano <svg class="icon"><use href="#i-arrow"></use></svg></a></div><small class="helper-note">Sugestão orientativa. A equipe pode ajudar a confirmar a melhor opção.</small></div></div></section>
+<section class="section features" id="beneficios">
+<div class="wrap">
+<div class="section-head" data-reveal="">
+<div class="eyebrow">Vantagens de ser Fibranet</div>
+<h2>Sua casa conectada a novas possibilidades.</h2>
+<p>Tecnologia e praticidade para aproveitar cada momento, do trabalho ao lazer.</p>
+</div>
+<div class="feature-grid">
+<article class="feature-card feature-1" data-reveal="">
+<div class="feature-icon"><svg class="icon"><use href="#i-bolt"></use></svg></div>
+<h3>Fibra óptica</h3>
+<p>Tecnologia para navegação estável, melhor desempenho e mais qualidade no dia a dia.</p>
+</article>
+<article class="feature-card feature-2" data-reveal="">
+<div class="feature-icon"><svg class="icon"><use href="#i-wifi"></use></svg></div>
+<h3>Wi-Fi incluso</h3>
+<p>Equipamento em comodato para você conectar celular, TV, notebook e muito mais.</p>
+</article>
+<article class="feature-card feature-3" data-reveal="">
+<div class="feature-icon"><svg class="icon"><use href="#i-tv"></use></svg></div>
+<h3>Entretenimento</h3>
+<p>Aproveite o app de filmes e séries nos planos Popular e Família.</p>
+</article>
+<article class="feature-card feature-4" data-reveal="">
+<div class="feature-icon"><svg class="icon"><use href="#i-headset"></use></svg></div>
+<h3>Atendimento local</h3>
+<p>Conte com uma equipe local para ajudar na contratação e no suporte.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="section coverage" id="cobertura">
+<div class="wrap coverage-wrap">
+<div class="coverage-copy" data-reveal="">
+<div class="eyebrow">Consulta de cobertura</div>
+<h2>A Fibranet chega no seu bairro?</h2>
+<p>Informe seu bairro e converse com nossa equipe para verificar a disponibilidade no seu endereço.</p>
+<div class="coverage-list">
+<div class="coverage-item"><svg class="icon"><use href="#i-check"></use></svg><div><strong>Consulta de disponibilidade</strong><p>Descubra se há viabilidade de instalação no seu endereço.</p></div></div>
+<div class="coverage-item"><svg class="icon"><use href="#i-check"></use></svg><div><strong>Atendimento pelo WhatsApp</strong><p>Sua mensagem já será preenchida com o bairro informado.</p></div></div>
+<div class="coverage-item"><svg class="icon"><use href="#i-check"></use></svg><div><strong>Mais praticidade</strong><p>Tire suas dúvidas antes de contratar seu plano.</p></div></div>
+</div>
+</div>
+<form class="coverage-form" data-reveal="" id="coverage-form">
+<label for="bairro">Em qual bairro você mora?</label>
+<input id="bairro" maxlength="100" name="bairro" placeholder="Ex.: Santa Luzia" required="" type="text"/>
+<button class="btn btn-primary" type="submit">Consultar pelo WhatsApp <svg class="icon"><use href="#i-arrow"></use></svg></button>
+<p>A consulta será realizada pela equipe. O envio não confirma automaticamente a cobertura.</p>
+<noscript><p><a href="https://wa.me/5587981401709">Consulte diretamente pelo WhatsApp.</a></p></noscript></form>
+</div>
+</section>
+<section class="section process">
+<div class="wrap">
+<div class="section-head" data-reveal="">
+<div class="eyebrow">Como funciona</div>
+<h2>Um processo simples para contratar.</h2>
+<p>Do primeiro contato à instalação, conte com a nossa equipe.</p>
+</div>
+<div class="process-grid">
+<article class="step" data-reveal=""><div class="step-num">1</div><h3>Escolha seu plano</h3><p>Compare os planos e clique em contratar.</p></article>
+<article class="step" data-reveal=""><div class="step-num">2</div><h3>Fale com a equipe</h3><p>O WhatsApp abre com mensagem pronta, agilizando o atendimento.</p></article>
+<article class="step" data-reveal=""><div class="step-num">3</div><h3>Confirme a cobertura</h3><p>A equipe verifica a viabilidade e confirma os detalhes.</p></article>
+<article class="step" data-reveal=""><div class="step-num">4</div><h3>Receba a instalação</h3><p>Instalação em até 24h, quando houver viabilidade técnica.</p></article>
+</div>
+</div>
+</section>
+<section class="section about" id="sobre">
+<div class="wrap about-grid">
+<div class="about-card" data-reveal="">
+<div class="about-badge"><svg class="icon"><use href="#i-shield"></use></svg> Marca local com presença em Petrolina-PE</div>
+<h2>Sobre a Fibranet</h2>
+<p style="margin-top:12px">Fundada em 2020, a FIBRANET.COM nasceu com o propósito de transformar a experiência de conexão à internet em Petrolina-PE e região.</p>
+<p style="margin-top:12px">A empresa oferece planos residenciais e empresariais com foco em velocidade, estabilidade e atendimento humanizado.</p>
+</div>
+<div data-reveal="">
+<div class="eyebrow">Conectando Petrolina-PE desde 2020</div>
+<h2>Tecnologia, proximidade e credibilidade.</h2>
+<p style="margin-top:14px">Estamos perto de você, com soluções de conectividade para residências e empresas.</p>
+<div class="about-points">
+<div class="about-point"><svg class="icon"><use href="#i-check"></use></svg><div><strong>Atendimento mais humano</strong><p>Uma equipe pronta para orientar você em cada etapa.</p></div></div>
+<div class="about-point"><svg class="icon"><use href="#i-check"></use></svg><div><strong>Internet fibra óptica</strong><p>Conectividade para o trabalho, estudos e lazer.</p></div></div>
+<div class="about-point"><svg class="icon"><use href="#i-check"></use></svg><div><strong>Compromisso com você</strong><p>Do primeiro atendimento ao suporte técnico.</p></div></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section reviews" id="depoimentos">
+<div class="wrap">
+<div class="section-head" data-reveal="">
+<div class="eyebrow">Depoimentos</div>
+<h2>Quem usa, aprova.</h2>
+<p>Experiências compartilhadas por nossos clientes.</p>
+</div>
+<div class="review-grid">
+<article class="review" data-reveal="">
+<div class="stars">★★★★★</div>
+<blockquote>“Excelente qualidade de internet, nunca me deixou na mão!”</blockquote>
+<cite>João Silva</cite>
+</article>
+<article class="review" data-reveal="">
+<div class="stars">★★★★★</div>
+<blockquote>“Atendimento de primeira! A instalação foi rápida e sem complicação.”</blockquote>
+<cite>Maria Oliveira</cite>
+</article>
+<article class="review" data-reveal="">
+<div class="stars">★★★★★</div>
+<blockquote>“Super satisfeita com o plano de 600 mega, melhor custo-benefício.”</blockquote>
+<cite>Ana Costa</cite>
+</article>
+</div>
+</div>
+</section>
+<section class="section faq" id="duvidas">
+<div class="wrap faq-grid">
+<div class="faq-side" data-reveal="">
+<div class="eyebrow" style="background:rgba(255,255,255,.12);color:#ffc789">Perguntas frequentes</div>
+<h2 style="color:#fff">Dúvidas comuns dos clientes.</h2>
+<p>Encontre respostas sobre contratação, instalação, equipamentos e faturas.</p>
+</div>
+<div class="faq-box" data-reveal="">
+<details>
+<summary>Como faço para contratar um plano?</summary>
+<p>Você pode clicar nos botões de contratação dos planos ou acessar a página <a href="cadastro.html" style="color:var(--blue);text-decoration:underline">cadastro.html</a>.</p>
+</details>
+<details>
+<summary>Qual é o prazo de instalação?</summary>
+<p>A previsão é de até 24 horas, desde que exista viabilidade técnica no endereço.</p>
+</details>
+<details>
+<summary>O roteador Wi-Fi está incluso?</summary>
+<p>Sim. Os planos anunciados incluem equipamento Wi-Fi em comodato, conforme as condições do contrato.</p>
+</details>
+<details>
+<summary>Quais planos incluem app de filmes e séries?</summary>
+<p>Os planos Popular de 440 MEGA e Família de 600 MEGA incluem o benefício.</p>
+</details>
+<details>
+<summary>Como emitir a segunda via da fatura?</summary>
+<p>Basta acessar a Central do Assinante pelo link de 2ª via no topo ou no rodapé.</p>
+</details>
+<details><summary>Como consultar a cobertura no meu bairro?</summary><p>Informe seu bairro na <a href="#cobertura">consulta de cobertura</a>. A equipe verificará a disponibilidade no seu endereço.</p></details><details><summary>Como solicito suporte técnico?</summary><p>Fale com a equipe pelo <a href="https://wa.me/5587981401709">WhatsApp</a> ou pelos telefones no rodapé.</p></details></div>
+</div>
+</section>
+</main>
+<footer class="footer" id="contato">
+<div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand">
+<img alt="FIBRANET.COM" onerror="this.hidden=true" src="https://i.imgur.com/YlmPqhI.png"/>
+<h3>FIBRANET.COM</h3>
+<p>Internet fibra óptica em Petrolina-PE e região.</p><div class="footer-brandline"><svg class="icon"><use href="#i-pin"></use></svg> Empresa local de Petrolina-PE</div>
+<a class="social" href="https://www.instagram.com/fibranet.com_oficial/" rel="noopener noreferrer" target="_blank"><svg class="icon"><use href="#i-instagram"></use></svg> Instagram</a></div>
+<div class="footer-col">
+<h3>Menu</h3>
+<a href="#planos">Planos</a>
+<a href="#beneficios">Benefícios</a>
+<a href="#cobertura">Cobertura</a>
+<a href="#duvidas">Dúvidas</a>
+</div>
+<div class="footer-col">
+<h3>Atendimento</h3>
+<a href="https://fibranetpetrolina.sgp.net.br/accounts/central/login" rel="noopener noreferrer" target="_blank">Central do assinante</a>
+<a href="https://fibranetpetrolina.sgp.net.br/accounts/central/login" rel="noopener noreferrer" target="_blank">2ª via de fatura</a>
+<a href="cadastro.html" rel="noopener noreferrer" target="_blank">Faça seu cadastro</a>
+<a href="https://wa.me/5587981401709" rel="noopener noreferrer" target="_blank">WhatsApp</a>
+</div>
+<div class="footer-col">
+<h3>Contato</h3>
+<p>Rua 11, nº 251-A, Santa Luzia<br/>Petrolina-PE</p>
+<p>CNPJ: 35.975.573/0001-15</p>
+<a href="tel:+5587981230707">(87) 98123-0707</a>
+<a href="tel:+5587988429444">(87) 98842-9444</a>
+<a href="tel:+5587981616006">(87) 98161-6006</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year">2026</span> FIBRANET.COM – Todos os direitos reservados.</span>
+<a class="credit" href="https://www.instagram.com/websolucoes_oficial/" rel="noopener noreferrer" target="_blank">Criado por Web Soluções <img alt="Web Soluções" onerror="this.hidden=true" src="https://imgur.com/xlGpJC7.png"/></a>
+</div>
+</div>
+</footer>
+<a aria-label="Fale conosco no WhatsApp" class="wa-float" href="https://wa.me/5587981401709?text=Ol%C3%A1%21+Gostaria+de+mais+informa%C3%A7%C3%B5es+sobre+os+planos." rel="noopener noreferrer" target="_blank">
+<svg class="icon"><use href="#i-wa"></use></svg>
+<span>WhatsApp</span>
+</a>
+<div class="mobile-bar">
+<a class="btn btn-secondary" href="https://fibranetpetrolina.sgp.net.br/accounts/central/login" rel="noopener noreferrer" target="_blank">Minha fatura</a>
+<a class="btn btn-primary" href="#planos">Assine agora</a>
+</div>
+<script>
+(function(){
+ const menu=document.getElementById('menu'),toggle=document.getElementById('menu-toggle');
+ function setMenu(open){menu.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');toggle.querySelector('use').setAttribute('href',open?'#i-close':'#i-menu');}
+ toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);toggle.focus();}});document.addEventListener('click',e=>{if(!e.target.closest('.header'))setMenu(false);});window.addEventListener('resize',()=>{if(innerWidth>1000)setMenu(false);});
+ document.getElementById('year').textContent=new Date().getFullYear();
+ const field=document.getElementById('bairro');field.addEventListener('input',()=>field.setCustomValidity(''));document.getElementById('coverage-form').addEventListener('submit',e=>{e.preventDefault();const bairro=field.value.trim();if(!bairro){field.setCustomValidity('Informe seu bairro.');field.reportValidity();return;}location.href='https://wa.me/5587981401709?text='+encodeURIComponent('Olá! Gostaria de consultar a cobertura da FIBRANET.COM no bairro '+bairro+'.');});
+ const plans={'100':['Básico','59,90'],'440':['Popular','79,90'],'600':['Família','99,90']};const options=document.querySelectorAll('[data-plan]');options.forEach(btn=>btn.addEventListener('click',()=>{const speed=btn.dataset.plan,plan=plans[speed];options.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));document.getElementById('suggest-name').textContent=speed+' Mega';document.getElementById('suggest-price').textContent='R$ '+plan[1]+'/mês';document.getElementById('suggest-link').href='https://wa.me/5587981401709?text='+encodeURIComponent('Olá! Gostaria de assinar o plano '+plan[0]+' de '+speed+' Mega.');}));
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:0.08});document.querySelectorAll('[data-reveal]').forEach((el)=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('visible');else observer.observe(el);});document.documentElement.classList.add('js-reveal');}
+})();
+</script>
+</body>
+</html>
