@@ -751,130 +751,411 @@ html{scroll-padding-top:100px}.topbar{background:#11253f}.topbar .icon{color:#ff
  if('IntersectionObserver' in window){const io=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;if(inView)refresh();syncAuto();},{threshold:.12});io.observe(document.getElementById('instagram'));}else{inView=true;refresh();}syncAuto();
 })();
 </script>
-  <!-- INICIO DO MODO NATAL FIBRANET -->
+  <!-- INICIO DO MODO NATAL FIBRANET V2 -->
 <style>
-#fibranet-natal {
-  position: fixed;
-  inset: 0;
-  z-index: 41;
-  overflow: hidden;
-  pointer-events: none !important;
-  user-select: none;
-}
-#fibranet-natal * { pointer-events: none !important; }
-#fibranet-natal .fn-neve {
-  position: absolute;
-  top: -24px;
-  left: var(--x);
-  color: white;
-  font-size: var(--size);
-  line-height: 1;
-  text-shadow: 0 0 2px #728ca6, 0 0 7px #b9ddff;
-  animation: fn-cair var(--tempo) linear var(--atraso) infinite;
-}
-@keyframes fn-cair {
-  0% { transform: translate3d(0,-10px,0) rotate(0deg); opacity: 0; }
-  8% { opacity: .8; }
-  85% { opacity: .8; }
-  100% { transform: translate3d(var(--vento),calc(100vh + 48px),0) rotate(300deg); opacity: 0; }
-}
-#fibranet-natal .fn-luzes {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-around;
-  height: 15px;
-  border-top: 2px solid #244b39;
-}
-#fibranet-natal .fn-lampada {
-  position: relative;
-  width: 9px;
-  height: 12px;
-  border-radius: 40% 40% 55% 55%;
-  background: var(--cor);
-  box-shadow: 0 0 9px var(--cor), 0 0 15px var(--cor);
-  animation: fn-piscar 1.8s ease-in-out var(--delay) infinite alternate;
-}
-#fibranet-natal .fn-lampada::before {
-  content: '';
-  position: absolute;
-  width: 7px;
-  height: 3px;
-  top: -2px;
-  left: 1px;
-  background: #344638;
-  border-radius: 2px;
-}
-@keyframes fn-piscar { 0% { opacity: .45; } 100% { opacity: 1; } }
-#fibranet-natal .fn-enfeite {
-  position: absolute;
-  top: 23px;
-  font-size: 26px;
-  line-height: 1.2;
-  filter: drop-shadow(0 0 6px #ffcf6c88);
-  animation: fn-balanco 3.5s ease-in-out infinite alternate;
-  transform-origin: top center;
-}
-#fibranet-natal .fn-esquerda { left: 5px; }
-#fibranet-natal .fn-direita { right: 5px; animation-delay: -1.5s; }
-@keyframes fn-balanco { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
-#fibranet-natal.fn-pausado * { animation-play-state: paused !important; }
-@media (max-width: 768px) {
-  #fibranet-natal .fn-neve:nth-child(n+17) { display: none; }
-  #fibranet-natal .fn-lampada:nth-child(even) { display: none; }
-  #fibranet-natal .fn-lampada { width: 7px; height: 9px; }
-  #fibranet-natal .fn-lampada::before { width: 5px; }
-  #fibranet-natal .fn-enfeite { font-size: 17px; top: 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #fibranet-natal * { animation: none !important; }
-  #fibranet-natal .fn-neve { display: none; }
-}
+  .fibraNoel-overlay,
+  .fibraNoel-overlay * {
+    box-sizing: border-box;
+    pointer-events: none !important;
+    user-select: none;
+  }
+
+  .fibraNoel-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    overflow: hidden;
+  }
+
+  .fibraNoel-snow-layer,
+  .fibraNoel-decor-layer,
+  .fibraNoel-topbar-layer,
+  .fibraNoel-santa-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* TOPO NATALINO */
+  .fibraNoel-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  .fibraNoel-topbar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 10px;
+    background: linear-gradient(90deg, #ff7b00, #ffd24d, #0ea5ff, #37d67a, #ff4d6d, #ff7b00);
+    box-shadow: 0 0 12px rgba(255,160,64,.55);
+  }
+
+  .fibraNoel-garland {
+    position: relative;
+    width: 100%;
+    height: 34px;
+    margin-top: 4px;
+  }
+
+  .fibraNoel-wire {
+    position: absolute;
+    left: -2%;
+    width: 104%;
+    height: 70px;
+    border-bottom: 3px solid rgba(30, 60, 95, 0.75);
+    border-radius: 0 0 50% 50%;
+    top: -36px;
+  }
+
+  .fibraNoel-lights {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 0 8px;
+    position: relative;
+    top: 2px;
+  }
+
+  .fibraNoel-bulb-wrap {
+    position: relative;
+    width: 18px;
+    height: 28px;
+  }
+
+  .fibraNoel-bulb-wrap::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 7px;
+    border-radius: 3px;
+    background: #24503b;
+    box-shadow: 0 1px 2px rgba(0,0,0,.25);
+  }
+
+  .fibraNoel-bulb {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 18px;
+    border-radius: 50% 50% 45% 45%;
+    opacity: .95;
+    animation: fibraNoelBlink 1.8s infinite alternate ease-in-out;
+  }
+
+  .fibraNoel-bulb.red { background: #ff4d5e; box-shadow: 0 0 10px #ff4d5e, 0 0 20px #ff4d5e; animation-delay: .1s; }
+  .fibraNoel-bulb.yellow { background: #ffd34d; box-shadow: 0 0 10px #ffd34d, 0 0 20px #ffd34d; animation-delay: .4s; }
+  .fibraNoel-bulb.blue { background: #35b8ff; box-shadow: 0 0 10px #35b8ff, 0 0 20px #35b8ff; animation-delay: .7s; }
+  .fibraNoel-bulb.green { background: #42db86; box-shadow: 0 0 10px #42db86, 0 0 20px #42db86; animation-delay: 1s; }
+  .fibraNoel-bulb.orange { background: #ff8e2b; box-shadow: 0 0 10px #ff8e2b, 0 0 20px #ff8e2b; animation-delay: 1.3s; }
+
+  @keyframes fibraNoelBlink {
+    0% { opacity: .35; transform: translateX(-50%) scale(.88); filter: brightness(.85); }
+    100% { opacity: 1; transform: translateX(-50%) scale(1.06); filter: brightness(1.15); }
+  }
+
+  /* NEVE */
+  .fibraNoel-snowflake {
+    position: absolute;
+    top: -30px;
+    color: rgba(255,255,255,.95);
+    text-shadow: 0 0 10px rgba(255,255,255,.8);
+    animation-name: fibraNoelFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes fibraNoelFall {
+    0% {
+      transform: translate3d(0, -20px, 0) rotate(0deg);
+      opacity: 0;
+    }
+    10% { opacity: .9; }
+    100% {
+      transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(360deg);
+      opacity: .88;
+    }
+  }
+
+  /* ENFEITES LATERAIS */
+  .fibraNoel-corner {
+    position: fixed;
+    width: 130px;
+    height: 130px;
+    z-index: 9999;
+    opacity: .95;
+  }
+
+  .fibraNoel-corner svg { width: 100%; height: 100%; filter: drop-shadow(0 8px 18px rgba(0,0,0,.2)); }
+  .fibraNoel-corner.tl { top: 24px; left: 8px; }
+  .fibraNoel-corner.tr { top: 24px; right: 8px; transform: scaleX(-1); }
+
+  .fibraNoel-bauble {
+    position: fixed;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    box-shadow: inset -6px -8px 12px rgba(0,0,0,.18), 0 0 16px rgba(255,255,255,.18);
+    z-index: 9999;
+  }
+  .fibraNoel-bauble::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 9px;
+    border-radius: 4px 4px 2px 2px;
+    background: #d1a33c;
+  }
+  .fibraNoel-bauble::after {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 14px;
+    background: rgba(255,255,255,.5);
+  }
+  .fibraNoel-bauble.red { right: 26px; top: 128px; background: radial-gradient(circle at 30% 30%, #ffadb7, #d9173d 70%); }
+  .fibraNoel-bauble.gold { left: 26px; top: 128px; background: radial-gradient(circle at 30% 30%, #fff0a6, #ffae00 70%); }
+
+  /* PAPAI NOEL */
+  .fibraNoel-santa {
+    position: fixed;
+    right: 14px;
+    bottom: 18px;
+    z-index: 9999;
+    width: 132px;
+    max-width: 24vw;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,.22));
+    animation: fibraNoelSantaFloat 3.5s ease-in-out infinite;
+    opacity: .98;
+  }
+
+  .fibraNoel-santa svg { width: 100%; height: auto; }
+
+  @keyframes fibraNoelSantaFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .fibraNoel-sleigh {
+    position: fixed;
+    top: 72px;
+    left: -220px;
+    width: 180px;
+    z-index: 9999;
+    opacity: .85;
+    animation: fibraNoelFly 22s linear infinite;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,.18));
+  }
+
+  @keyframes fibraNoelFly {
+    0% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(calc(55vw)) translateY(-6px); }
+    100% { transform: translateX(calc(115vw)) translateY(4px); }
+  }
+
+  /* BRILHOS */
+  .fibraNoel-star {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.95);
+    box-shadow: 0 0 10px rgba(255,255,255,.9), 0 0 18px rgba(255,210,120,.6);
+    animation: fibraNoelSparkle 2.2s infinite ease-in-out;
+  }
+  @keyframes fibraNoelSparkle {
+    0%,100% { transform: scale(.55); opacity: .25; }
+    50% { transform: scale(1.35); opacity: 1; }
+  }
+
+  /* SEGURANÇA PARA NÃO ATRAPALHAR O SITE */
+  .fibraNoel-overlay,
+  .fibraNoel-topbar,
+  .fibraNoel-santa,
+  .fibraNoel-sleigh,
+  .fibraNoel-corner,
+  .fibraNoel-bauble {
+    pointer-events: none !important;
+  }
+
+  @media (max-width: 900px) {
+    .fibraNoel-corner { width: 95px; height: 95px; }
+    .fibraNoel-sleigh { width: 120px; top: 64px; }
+    .fibraNoel-santa { width: 92px; bottom: 86px; }
+  }
+
+  @media (max-width: 640px) {
+    .fibraNoel-garland { height: 28px; }
+    .fibraNoel-bulb-wrap { width: 15px; height: 24px; }
+    .fibraNoel-bulb { width: 11px; height: 14px; }
+    .fibraNoel-corner { width: 78px; height: 78px; top: 18px; }
+    .fibraNoel-bauble { width: 24px; height: 24px; }
+    .fibraNoel-bauble.red { right: 14px; top: 95px; }
+    .fibraNoel-bauble.gold { left: 14px; top: 95px; }
+    .fibraNoel-santa { width: 82px; right: 10px; bottom: 92px; }
+    .fibraNoel-sleigh { width: 105px; top: 60px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fibraNoel-snowflake,
+    .fibraNoel-bulb,
+    .fibraNoel-santa,
+    .fibraNoel-sleigh,
+    .fibraNoel-star {
+      animation-duration: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
 </style>
+
+<div class="fibraNoel-topbar" aria-hidden="true">
+  <div class="fibraNoel-garland">
+    <div class="fibraNoel-wire"></div>
+    <div class="fibraNoel-lights" id="fibraNoelLights"></div>
+  </div>
+</div>
+
+<div class="fibraNoel-overlay" id="fibraNoelOverlay" aria-hidden="true">
+  <div class="fibraNoel-snow-layer" id="fibraNoelSnow"></div>
+  <div class="fibraNoel-decor-layer">
+    <div class="fibraNoel-corner tl">
+      <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 16c18 6 32 18 42 38 5 10 9 15 19 20 16 8 31 10 51 10" fill="none" stroke="#2f7b4e" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="48" cy="45" r="7" fill="#ff4d5e"/>
+        <circle cx="68" cy="60" r="7" fill="#ffd34d"/>
+        <circle cx="86" cy="74" r="7" fill="#35b8ff"/>
+        <circle cx="98" cy="85" r="6" fill="#42db86"/>
+        <circle cx="62" cy="36" r="4" fill="#fff" opacity=".9"/>
+        <circle cx="77" cy="52" r="4" fill="#fff" opacity=".9"/>
+      </svg>
+    </div>
+    <div class="fibraNoel-corner tr">
+      <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 16c18 6 32 18 42 38 5 10 9 15 19 20 16 8 31 10 51 10" fill="none" stroke="#2f7b4e" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="48" cy="45" r="7" fill="#ff4d5e"/>
+        <circle cx="68" cy="60" r="7" fill="#ffd34d"/>
+        <circle cx="86" cy="74" r="7" fill="#35b8ff"/>
+        <circle cx="98" cy="85" r="6" fill="#42db86"/>
+        <circle cx="62" cy="36" r="4" fill="#fff" opacity=".9"/>
+        <circle cx="77" cy="52" r="4" fill="#fff" opacity=".9"/>
+      </svg>
+    </div>
+    <div class="fibraNoel-bauble gold"></div>
+    <div class="fibraNoel-bauble red"></div>
+  </div>
+  <div class="fibraNoel-santa-layer">
+    <div class="fibraNoel-sleigh">
+      <svg viewBox="0 0 260 90" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#d32f2f">
+          <path d="M82 50c10-20 40-20 47 0h40c6 0 10 4 12 9l12 0c8 0 14 5 16 12h12c4 0 7 3 7 7h-26c-3 6-10 10-18 10-7 0-13-3-17-8H96c-7 0-14-3-18-9H42c-15 0-24-7-30-20h17c8 9 18 12 31 12h11c4-4 7-8 11-13z"/>
+          <circle cx="95" cy="39" r="6" fill="#ffd8c0"/>
+          <path d="M88 29h18l5 9H83z" fill="#b71c1c"/>
+          <path d="M90 28c4-9 17-9 21 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M77 45c-7-12 2-24 12-24s15 5 20 15" fill="#fff" opacity=".9"/>
+        </g>
+        <g fill="#7b4b1e">
+          <path d="M8 67h80c14 0 26 8 32 18h-11c-6-7-13-10-22-10H35c-11 0-21-3-27-8z"/>
+          <path d="M155 67h65c7 0 14-1 20-5l9 0c-5 12-15 20-28 20h-65c-10 0-19-3-26-8h14c4-5 7-6 11-7z"/>
+        </g>
+      </svg>
+    </div>
+    <div class="fibraNoel-santa">
+      <svg viewBox="0 0 170 190" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="85" cy="175" rx="52" ry="10" fill="rgba(0,0,0,.14)"/>
+        <circle cx="85" cy="48" r="26" fill="#ffd8c0"/>
+        <path d="M60 42c2-23 34-31 49-10l10 14H57z" fill="#d92929"/>
+        <circle cx="118" cy="33" r="8" fill="#fff"/>
+        <path d="M66 68c5 12 15 20 20 20s15-8 20-20" fill="#fff"/>
+        <circle cx="75" cy="48" r="2.5" fill="#333"/>
+        <circle cx="95" cy="48" r="2.5" fill="#333"/>
+        <path d="M80 59c3 3 8 3 11 0" stroke="#b33" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="48" y="88" width="74" height="62" rx="22" fill="#d92929"/>
+        <rect x="48" y="104" width="74" height="12" fill="#fff"/>
+        <rect x="79" y="88" width="12" height="62" fill="#fff"/>
+        <rect x="68" y="111" width="34" height="18" rx="4" fill="#4e2d14"/>
+        <rect x="79" y="114" width="12" height="12" rx="2" fill="#ffcf54"/>
+        <path d="M48 98c-16 4-24 18-23 26 9-3 17-8 24-17" fill="#d92929"/>
+        <path d="M122 98c16 4 24 18 23 26-9-3-17-8-24-17" fill="#d92929"/>
+        <circle cx="26" cy="126" r="8" fill="#ffd8c0"/>
+        <circle cx="144" cy="126" r="8" fill="#ffd8c0"/>
+        <path d="M64 150v20" stroke="#d92929" stroke-width="10" stroke-linecap="round"/>
+        <path d="M106 150v20" stroke="#d92929" stroke-width="10" stroke-linecap="round"/>
+        <path d="M56 172h20" stroke="#2a2a2a" stroke-width="8" stroke-linecap="round"/>
+        <path d="M98 172h20" stroke="#2a2a2a" stroke-width="8" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
-  if (document.getElementById('fibranet-natal')) return;
-  const natal = document.createElement('div');
-  natal.id = 'fibranet-natal';
-  natal.setAttribute('aria-hidden', 'true');
-  const neve = document.createElement('div');
-  for (let i = 0; i < 36; i++) {
-    const floco = document.createElement('span');
-    floco.className = 'fn-neve';
-    floco.textContent = ['❄','❅','❆','•'][i % 4];
-    floco.style.setProperty('--x', Math.random()*100 + '%');
-    floco.style.setProperty('--size', (8 + Math.random()*12) + 'px');
-    floco.style.setProperty('--tempo', (9 + Math.random()*10) + 's');
-    floco.style.setProperty('--atraso', (-Math.random()*19) + 's');
-    floco.style.setProperty('--vento', (Math.random()*100-50) + 'px');
-    neve.appendChild(floco);
+  if (window.__FIBRA_NOEL_V2__) return;
+  window.__FIBRA_NOEL_V2__ = true;
+
+  var snow = document.getElementById('fibraNoelSnow');
+  var lights = document.getElementById('fibraNoelLights');
+  var isMobile = window.innerWidth <= 640;
+  var snowCount = isMobile ? 38 : 78;
+  var lightCount = isMobile ? 18 : 34;
+  var colors = ['red','yellow','blue','green','orange'];
+
+  for (var i = 0; i < lightCount; i++) {
+    var wrap = document.createElement('div');
+    wrap.className = 'fibraNoel-bulb-wrap';
+    var bulb = document.createElement('span');
+    bulb.className = 'fibraNoel-bulb ' + colors[i % colors.length];
+    wrap.appendChild(bulb);
+    lights.appendChild(wrap);
   }
-  natal.appendChild(neve);
-  const luzes = document.createElement('div');
-  luzes.className = 'fn-luzes';
-  const cores = ['#ff4646','#43ed85','#42b6ff','#ffcb44','#ff8c24'];
-  for (let i = 0; i < 40; i++) {
-    const lampada = document.createElement('span');
-    lampada.className = 'fn-lampada';
-    lampada.style.setProperty('--cor', cores[i % cores.length]);
-    lampada.style.setProperty('--delay', (-i*.23) + 's');
-    luzes.appendChild(lampada);
+
+  for (var s = 0; s < snowCount; s++) {
+    var flake = document.createElement('div');
+    flake.className = 'fibraNoel-snowflake';
+    flake.textContent = ['❄','•','✦'][Math.floor(Math.random()*3)];
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.fontSize = (Math.random() * 16 + 10) + 'px';
+    flake.style.opacity = (Math.random() * .55 + .35).toFixed(2);
+    flake.style.setProperty('--drift', ((Math.random() * 120) - 60) + 'px');
+    flake.style.animationDuration = (Math.random() * 8 + 8) + 's';
+    flake.style.animationDelay = (-Math.random() * 14) + 's';
+    snow.appendChild(flake);
   }
-  natal.appendChild(luzes);
-  for (const [lado, texto] of [['esquerda','🎄'],['direita','🔔🎁']]) {
-    const enfeite = document.createElement('span');
-    enfeite.className = 'fn-enfeite fn-' + lado;
-    enfeite.textContent = texto;
-    natal.appendChild(enfeite);
+
+  var overlay = document.getElementById('fibraNoelOverlay');
+  for (var t = 0; t < 18; t++) {
+    var star = document.createElement('div');
+    star.className = 'fibraNoel-star';
+    star.style.left = (Math.random() * 100) + '%';
+    star.style.top = (Math.random() * 100) + '%';
+    star.style.animationDelay = (Math.random() * 2.2) + 's';
+    overlay.appendChild(star);
   }
-  document.body.appendChild(natal);
-  function atualizar() { natal.classList.toggle('fn-pausado', document.hidden); }
-  document.addEventListener('visibilitychange', atualizar);
-  atualizar();
+
+  document.addEventListener('visibilitychange', function () {
+    var state = document.hidden ? 'paused' : 'running';
+    document.querySelectorAll('.fibraNoel-snowflake, .fibraNoel-bulb, .fibraNoel-santa, .fibraNoel-sleigh, .fibraNoel-star').forEach(function (el) {
+      el.style.animationPlayState = state;
+    });
+  });
 })();
 </script>
-<!-- FIM DO MODO NATAL FIBRANET -->
+<!-- FIM DO MODO NATAL FIBRANET V2 -->
 </body>
 </html>
