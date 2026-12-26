@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://www.fibranetpetrolina.com.br/">
 <meta property="og:url" content="https://www.fibranetpetrolina.com.br/">
 <link rel="preconnect" href="https://i.imgur.com">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.fibranetpetrolina.com.br/#empresa","name":"FIBRANET.COM","url":"https://www.fibranetpetrolina.com.br/","description":"Compare os planos de internet fibra óptica da FIBRANET.COM em Petrolina, PE. Consulte a cobertura no seu bairro e fale com a equipe local pelo WhatsApp.","telephone":"+5587981230707","logo":"https://i.imgur.com/YlmPqhI.png","address":{"@type":"PostalAddress","streetAddress":"Rua 11, 251-A, Santa Luzia","addressLocality":"Petrolina","addressRegion":"PE","addressCountry":"BR"},"areaServed":{"@type":"City","name":"Petrolina, PE"},"sameAs":["https://www.instagram.com/fibranet.com_oficial/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.fibranetpetrolina.com.br/#empresa","name":"FIBRANET.COM","url":"https://www.fibranetpetrolina.com.br/","description":"Compare os planos de internet fibra óptica da FIBRANET.COM em Petrolina, PE. Consulte a cobertura no seu bairro e fale com a equipe local pelo WhatsApp.","telephone":"+5587981230707","logo":"https://i.imgur.com/YlmPqhI.png","address":{"@type":"PostalAddress","streetAddress":"Rua 11, 251-A, Santa Luzia","addressLocality":"Petrolina","addressRegion":"PE","addressCountry":"BR"},"areaServed":[{"@type":"Place","name":"Antônio Cassimiro, Petrolina, PE"},{"@type":"Place","name":"Dom Avelar, Petrolina, PE"},{"@type":"Place","name":"José e Maria, Petrolina, PE"},{"@type":"Place","name":"Mandacaru, Petrolina, PE"},{"@type":"Place","name":"Mandacaru I, Petrolina, PE"},{"@type":"Place","name":"Mandacaru II, Petrolina, PE"},{"@type":"Place","name":"Parque Mandacaru, Petrolina, PE"},{"@type":"Place","name":"Santa Luzia, Petrolina, PE"},{"@type":"Place","name":"São Joaquim, Petrolina, PE"},{"@type":"Place","name":"São Jorge, Petrolina, PE"},{"@type":"Place","name":"Terra do Sul, Petrolina, PE"},{"@type":"Place","name":"Vila Eulália, Petrolina, PE"}],"sameAs":["https://www.instagram.com/fibranet.com_oficial/"]}</script>
 <meta content="#ff7900" name="theme-color"/>
 <meta content="website" property="og:type"/>
 <meta content="pt_BR" property="og:locale"/>
@@ -178,8 +178,12 @@ p{color:var(--muted)}
 .coverage-item{display:flex;gap:12px;align-items:flex-start}
 .coverage-item .icon{color:var(--orange);margin-top:2px}
 .coverage-form label{display:block;color:var(--ink);font-weight:800;margin-bottom:12px}
-.coverage-form input{width:100%;height:58px;padding:0 18px;border-radius:16px;border:1px solid #d9e4ef;background:#fff;font-size:1rem;transition:border-color .2s ease, box-shadow .2s ease}
-.coverage-form input:focus{border-color:#ff9b36;box-shadow:0 0 0 5px rgba(255,121,0,.12);outline:none}
+.coverage-form [hidden]{display:none!important}
+.coverage-form select{font:inherit;color:var(--ink);cursor:pointer}
+.coverage-form #bairro-manual{margin-top:12px}
+.coverage-item a{text-decoration:underline;color:var(--blue)}
+.coverage-form select,.coverage-form input{width:100%;height:58px;padding:0 18px;border-radius:16px;border:1px solid #d9e4ef;background:#fff;font-size:1rem;transition:border-color .2s ease, box-shadow .2s ease}
+.coverage-form select:focus,.coverage-form input:focus{border-color:#ff9b36;box-shadow:0 0 0 5px rgba(255,121,0,.12);outline:none}
 .coverage-form .btn{width:100%;margin-top:16px}
 .coverage-form p{font-size:.9rem;margin-top:12px}
 .process{background:var(--bg)}
@@ -528,17 +532,37 @@ html{scroll-padding-top:100px}.topbar{background:#11253f}.topbar .icon{color:#ff
 <div class="wrap coverage-wrap">
 <div class="coverage-copy" data-reveal="">
 <div class="eyebrow">Consulta de cobertura</div>
-<h2>A Fibranet chega no seu bairro?</h2>
-<p>Informe seu bairro e converse com nossa equipe para verificar a disponibilidade no seu endereço.</p>
+<h2>Internet fibra óptica no seu bairro em Petrolina</h2>
+<p>Escolha seu bairro para consultar a instalação. A disponibilidade pode mudar de uma rua para outra.</p>
 <div class="coverage-list">
-<div class="coverage-item"><svg class="icon"><use href="#i-check"></use></svg><div><strong>Consulta de disponibilidade</strong><p>Descubra se há viabilidade de instalação no seu endereço.</p></div></div>
+<div class="coverage-item"><svg class="icon"><use href="#i-check"></use></svg><div><strong>Tenha o endereço em mãos</strong><p>Durante o atendimento, informe a rua e o número para a equipe verificar a cobertura.</p></div></div>
 <div class="coverage-item"><svg class="icon"><use href="#i-check"></use></svg><div><strong>Atendimento do seu jeito</strong><p>Escolha chat online ou WhatsApp. Sua mensagem será preparada com o bairro informado.</p></div></div>
-<div class="coverage-item"><svg class="icon"><use href="#i-check"></use></svg><div><strong>Mais praticidade</strong><p>Tire suas dúvidas antes de contratar seu plano.</p></div></div>
+<div class="coverage-item"><svg class="icon"><use href="#i-check"></use></svg><div><strong>Qual velocidade escolher?</strong><p><a href="#planos">Compare os planos</a> e tire suas dúvidas antes de contratar.</p></div></div>
 </div>
 </div>
 <form class="coverage-form" data-reveal="" id="coverage-form">
-<label for="bairro">Em qual bairro você mora?</label>
-<input id="bairro" maxlength="100" name="bairro" placeholder="Ex.: Santa Luzia" required="" type="text"/>
+<div id="bairro-opcoes" hidden>
+<label for="bairro-lista">Onde você quer instalar a internet?</label>
+<select id="bairro-lista" name="bairro-lista" aria-describedby="bairro-ajuda">
+<option value="">Selecione seu bairro</option>
+<option>Antônio Cassimiro</option>
+<option>Dom Avelar</option>
+<option>José e Maria</option>
+<option>Mandacaru</option>
+<option>Mandacaru I</option>
+<option>Mandacaru II</option>
+<option>Parque Mandacaru</option>
+<option>Santa Luzia</option>
+<option>São Joaquim</option>
+<option>São Jorge</option>
+<option>Terra do Sul</option>
+<option>Vila Eulália</option>
+<option value="outro">Outro bairro</option>
+</select>
+<p id="bairro-ajuda">Aceitamos pedidos nos 12 bairros da lista. Se o seu não aparecer, escolha “Outro bairro” para consultar a equipe.</p>
+</div>
+<div id="bairro-manual"><label for="bairro">Digite seu bairro</label>
+<input id="bairro" maxlength="100" name="bairro" placeholder="Ex.: Santa Luzia" required="" type="text"/></div>
 <button class="btn btn-primary" type="submit">Consultar cobertura <svg class="icon"><use href="#i-arrow"></use></svg></button>
 <p>A consulta será realizada pela equipe. O envio não confirma automaticamente a cobertura.</p>
 <noscript><p><a href="https://wa.me/5587981401709">Consulte diretamente pelo WhatsApp.</a></p></noscript></form>
@@ -633,7 +657,7 @@ html{scroll-padding-top:100px}.topbar{background:#11253f}.topbar .icon{color:#ff
 <summary>Como emitir a segunda via da fatura?</summary>
 <p>Basta acessar a Central do Assinante pelo link de 2ª via no topo ou no rodapé.</p>
 </details>
-<details><summary>Como consultar a cobertura no meu bairro?</summary><p>Informe seu bairro na <a href="#cobertura">consulta de cobertura</a>. A equipe verificará a disponibilidade no seu endereço.</p></details><details><summary>Como solicito suporte técnico?</summary><p><a href="https://wa.me/5587981401709?text=Ol%C3%A1%21%20Preciso%20de%20suporte%20t%C3%A9cnico%20da%20FIBRANET.COM.">Fale com nossa equipe de suporte</a> pelo chat online ou WhatsApp, ou ligue para os telefones do rodapé.</p></details></div>
+<details><summary>Como consultar a cobertura no meu bairro?</summary><p>Selecione seu bairro ou escolha “Outro bairro” na <a href="#cobertura">consulta de cobertura</a>. A equipe verificará a disponibilidade no seu endereço.</p></details><details><summary>Como solicito suporte técnico?</summary><p><a href="https://wa.me/5587981401709?text=Ol%C3%A1%21%20Preciso%20de%20suporte%20t%C3%A9cnico%20da%20FIBRANET.COM.">Fale com nossa equipe de suporte</a> pelo chat online ou WhatsApp, ou ligue para os telefones do rodapé.</p></details></div>
 </div>
 </section>
 <section class="section ig-section" id="instagram" aria-labelledby="ig-title"><div class="wrap"><div class="ig-head"><div><div class="eyebrow">Direto do Instagram</div><h2 id="ig-title">Fique conectado com a <span style="color:#b84c00">Fibranet.</span></h2><p>Novidades, campanhas e tudo que acontece na FIBRANET.COM em Petrolina-PE.</p></div><a class="btn btn-primary ig-follow" href="https://www.instagram.com/fibranet.com_oficial/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg> Siga @fibranet.com_oficial</a></div><div class="ig-shell"><div class="ig-track" id="ig-track" tabindex="0" aria-label="Publicações do Instagram"></div><div class="ig-toolbar"><span class="ig-status" id="ig-status" role="status">Publicações da Fibranet</span><div class="ig-controls"><button type="button" id="ig-prev" aria-label="Publicações anteriores">&#10094;</button><button type="button" id="ig-next" aria-label="Próximas publicações">&#10095;</button><button type="button" id="ig-auto" class="ig-auto" aria-pressed="false">Reprodução automática</button></div></div></div><noscript><p><a href="https://www.instagram.com/fibranet.com_oficial/">Veja nossas publicações no Instagram.</a></p></noscript></div></section>
@@ -726,7 +750,32 @@ html{scroll-padding-top:100px}.topbar{background:#11253f}.topbar .icon{color:#ff
  function setMenu(open){menu.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');toggle.querySelector('use').setAttribute('href',open?'#i-close':'#i-menu');}
  toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);toggle.focus();}});document.addEventListener('click',e=>{if(!e.target.closest('.header'))setMenu(false);});window.addEventListener('resize',()=>{if(innerWidth>1000)setMenu(false);});
  document.getElementById('year').textContent=new Date().getFullYear();
- const field=document.getElementById('bairro');field.addEventListener('input',()=>field.setCustomValidity(''));document.getElementById('coverage-form').addEventListener('submit',e=>{e.preventDefault();const bairro=field.value.trim();if(!bairro){field.setCustomValidity('Informe seu bairro.');field.reportValidity();return;}window.FibranetContato.abrir('Olá! Gostaria de consultar a cobertura da FIBRANET.COM no bairro '+bairro+'.','Consulta de cobertura',e.submitter || field);});
+ const field=document.getElementById('bairro');
+ const picker=document.getElementById('bairro-lista');
+ const customArea=document.getElementById('bairro-manual');
+ function syncArea(){
+   const custom=picker.value==='outro';
+   customArea.hidden=!custom;
+   field.disabled=!custom;
+   field.required=custom;
+   field.setCustomValidity('');
+ }
+ picker.addEventListener('change',syncArea);
+ picker.required=true;
+ document.getElementById('bairro-opcoes').hidden=false;
+ syncArea();
+ window.addEventListener('pageshow',syncArea);
+ field.addEventListener('input',()=>field.setCustomValidity(''));
+ document.getElementById('coverage-form').addEventListener('submit',e=>{
+   e.preventDefault();
+   const bairro=picker.value==='outro'?field.value.trim():picker.value;
+   if(!bairro){
+     if(picker.value==='outro'){field.setCustomValidity('Informe seu bairro.');field.reportValidity();}
+     else picker.reportValidity();
+     return;
+   }
+   window.FibranetContato.abrir('Olá! Gostaria de consultar a disponibilidade de internet fibra óptica no bairro '+bairro+', em Petrolina-PE.','Consulta de cobertura',e.submitter || picker);
+ });
  const plans={'100':['Básico','59,90'],'440':['Popular','79,90'],'600':['Família','99,90']};const options=document.querySelectorAll('[data-plan]');options.forEach(btn=>btn.addEventListener('click',()=>{const speed=btn.dataset.plan,plan=plans[speed];options.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));document.getElementById('suggest-name').textContent=speed+' Mega';document.getElementById('suggest-price').textContent='R$ '+plan[1]+'/mês';document.getElementById('suggest-link').href='https://wa.me/5587981401709?text='+encodeURIComponent('Olá! Gostaria de assinar o plano '+plan[0]+' de '+speed+' Mega.');}));
  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:0.08});document.querySelectorAll('[data-reveal]').forEach((el)=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('visible');else observer.observe(el);});document.documentElement.classList.add('js-reveal');}
 })();
