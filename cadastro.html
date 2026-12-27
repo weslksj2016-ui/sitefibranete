@@ -69,4 +69,7 @@ form.querySelectorAll('.next').forEach(b=>{b.disabled=false;b.addEventListener('
 form.addEventListener('submit',e=>{e.preventDefault();if(step<2){if(validate(step))show(step+1);return}if(!$('confirm').checked)return;const msg=['NOVO CADASTRO - FIBRANET.COM','Solicitação de instalação | Petrolina-PE','━━━━━━━━━━━━━━━━━━━━━━',...rows().map(([k,v])=>k+': '+v),'━━━━━━━━━━━━━━━━━━━━━━','Data da solicitação: '+new Date().toLocaleString('pt-BR')].join('\n');const link=document.createElement('a');link.href='https://wa.me/5587981401709?text='+encodeURIComponent(msg);link.target='_blank';link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';document.body.append(link);link.click();link.remove();setStatus('Confirme o envio no WhatsApp para concluir. Sua solicitação ainda não foi enviada por esta página.')});
 $('year').textContent=new Date().getFullYear();})();
 </script>
+
+<!-- MODO ANO NOVO FIBRANET 2027: remova a linha abaixo para desativar -->
+<script src="ano-novo-2027.js"></script>
 </body></html>
