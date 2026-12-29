@@ -361,22 +361,13 @@ html{scroll-padding-top:100px}.topbar{background:#11253f}.topbar .icon{color:#ff
 @media(max-width:900px){.more-plan{grid-template-columns:1fr;gap:12px}}
 </style>
 
-<style id="rocket-3d-integrado">
-.hero-visual{perspective:1100px}
-.rocket-art{transform-style:preserve-3d;will-change:transform;transition:transform .25s ease-out;animation:rocket3d-idle 5s ease-in-out infinite;filter:drop-shadow(0 28px 24px rgba(0,0,0,.38)) drop-shadow(0 0 26px rgba(255,121,0,.18))}
-@keyframes rocket3d-idle{0%,100%{transform:rotateX(2deg) rotateY(-5deg) translateY(4px)}50%{transform:rotateX(-2deg) rotateY(5deg) translateY(-10px)}}
-.rocket-art .rocket-float{transform-box:fill-box;transform-origin:center;animation:rocket-float 4s ease-in-out infinite}
-.rocket-art .exhaust{transform-box:fill-box;transform-origin:50% 0%;animation:exhaust3d .45s ease-in-out infinite alternate;filter:drop-shadow(0 10px 14px rgba(255,110,0,.55))}
-@keyframes exhaust3d{from{transform:scaleY(.88) scaleX(.96);opacity:.85}to{transform:scaleY(1.16) scaleX(1.05);opacity:1}}
-.rocket-art .orbit-art{transform-box:fill-box;transform-origin:center;animation:orbit3d 14s linear infinite}
-@keyframes orbit3d{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.rocket-art .speed-lines path{stroke-dasharray:26 18;animation:speed3d 1.1s linear infinite}
-@keyframes speed3d{to{stroke-dashoffset:-44}}
-.rocket-art .twinkle{animation:twinkle3d 2.2s ease-in-out infinite alternate}
-@keyframes twinkle3d{from{opacity:.45}to{opacity:1}}
-.rocket-particle{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffb066;box-shadow:0 0 10px #ff7900;opacity:0;pointer-events:none;animation:particle3d linear infinite}
-@keyframes particle3d{0%{transform:translate(0,0) scale(1);opacity:0}15%{opacity:.9}100%{transform:translate(-90px,120px) scale(.3);opacity:0}}
-@media (prefers-reduced-motion:reduce){.rocket-art,.rocket-art *,.rocket-particle{animation:none!important}}
+<style id="rocket-3d-webgl">
+.hero-visual{position:relative;min-height:540px}
+#rocket3d-canvas{position:absolute;inset:-30px -10px;width:calc(100% + 20px);height:calc(100% + 60px);z-index:2;pointer-events:none;filter:drop-shadow(0 30px 28px rgba(0,0,0,.35))}
+.hero-visual.webgl-on .rocket-art{visibility:hidden}
+.launch-offer,.rocket-label{z-index:4}
+@media(max-width:780px){.hero-visual{min-height:440px;max-width:480px}}
+@media(max-width:640px){.hero-visual{min-height:400px;max-width:400px}}
 </style>
 </head>
 <body><a class="skip" href="#inicio">Pular para o conteúdo</a>
@@ -866,19 +857,126 @@ html{scroll-padding-top:100px}.topbar{background:#11253f}.topbar .icon{color:#ff
 <!-- MODO ANO NOVO FIBRANET 2027: remova a linha abaixo para desativar -->
 <script src="ano-novo-2027.js"></script>
 
-<script id="rocket-3d-js">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script id="rocket-3d-webgl-js">
 (function(){
- var hero=document.querySelector('.hero-visual'), rocket=document.querySelector('.rocket-art');
- if(!hero||!rocket) return;
- for(var i=0;i<16;i++){var p=document.createElement('span');p.className='rocket-particle';
-  p.style.left=(38+Math.random()*34)+'%';p.style.top=(52+Math.random()*26)+'%';
-  p.style.animationDuration=(1.6+Math.random()*1.8)+'s';p.style.animationDelay=(Math.random()*2)+'s';
-  hero.appendChild(p);}
- function tilt(x,y){rocket.style.animation='none';
-  rocket.style.transform='rotateX('+(-y*9)+'deg) rotateY('+(x*11)+'deg) translateY(-6px)';}
+ var hero=document.querySelector('.hero-visual');
+ if(!hero||typeof THREE==='undefined')return;
+ var canvas=document.createElement('canvas');canvas.id='rocket3d-canvas';
+ canvas.setAttribute('aria-label','Foguete 3D girando e decolando');
+ var renderer;
+ try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});}
+ catch(e){return;}
+ hero.appendChild(canvas);hero.classList.add('webgl-on');
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ var scene=new THREE.Scene();
+ var camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,.4,11);
+ scene.add(new THREE.AmbientLight(0xbfd6ff,.75));
+ var key=new THREE.DirectionalLight(0xffffff,1.35);key.position.set(4,6,6);scene.add(key);
+ var rim=new THREE.DirectionalLight(0xff8a2a,.9);rim.position.set(-5,-2,3);scene.add(rim);
+ var flameLight=new THREE.PointLight(0xff7a00,2.2,9);scene.add(flameLight);
+
+ var rocket=new THREE.Group();
+ var white=new THREE.MeshPhysicalMaterial({color:0xf4f8ff,roughness:.22,metalness:.08,clearcoat:.7});
+ var orange=new THREE.MeshPhysicalMaterial({color:0xff7900,roughness:.3,metalness:.1,clearcoat:.6});
+ var dark=new THREE.MeshStandardMaterial({color:0x213d60,roughness:.45,metalness:.35});
+ var glass=new THREE.MeshPhysicalMaterial({color:0x1b6fd1,roughness:.08,metalness:.1,clearcoat:1});
+
+ // Corpo por lathe (perfil do foguete)
+ var pts=[];[[0,-2.15],[.62,-2.1],[.86,-1.7],[.95,-.8],[.95,.5],[.88,1.25],[.68,1.95],[.4,2.5],[.14,2.9],[0,3.05]].forEach(function(a){pts.push(new THREE.Vector2(a[0],a[1]));});
+ rocket.add(new THREE.Mesh(new THREE.LatheGeometry(pts,48),white));
+ // Bico laranja
+ var nosePts=[];[[.0,3.06],[.15,2.9],[.41,2.5],[.69,1.95],[.9,1.32],[.9,1.18],[0,1.18]].forEach(function(a){nosePts.push(new THREE.Vector2(a[0],a[1]));});
+ rocket.add(new THREE.Mesh(new THREE.LatheGeometry(nosePts,48),orange));
+ // Faixa laranja inferior
+ var band=new THREE.Mesh(new THREE.CylinderGeometry(.97,.9,.55,48,1,true),orange);band.position.y=-1.55;rocket.add(band);
+ // Janela
+ var winRing=new THREE.Mesh(new THREE.TorusGeometry(.42,.09,20,40),orange);winRing.position.set(0,.45,.9);rocket.add(winRing);
+ var win=new THREE.Mesh(new THREE.SphereGeometry(.4,32,24),glass);win.scale.z=.38;win.position.set(0,.45,.9);rocket.add(win);
+ var win2=win.clone();win2.position.z=-.9;rocket.add(win2);
+ var winRing2=winRing.clone();winRing2.position.z=-.9;rocket.add(winRing2);
+ // Logo/triangulo laranja
+ var tri=new THREE.Mesh(new THREE.ConeGeometry(.22,.42,3),orange);tri.rotation.x=Math.PI;tri.scale.z=.25;tri.position.set(0,-.55,.95);rocket.add(tri);
+ // Aletas (3)
+ var finShape=new THREE.Shape();finShape.moveTo(0,0);finShape.quadraticCurveTo(.85,-.25,1.05,-1.35);finShape.lineTo(.15,-1.05);finShape.quadraticCurveTo(0,-.5,0,0);
+ var finGeo=new THREE.ExtrudeGeometry(finShape,{depth:.12,bevelEnabled:true,bevelSize:.04,bevelThickness:.04});
+ for(var i=0;i<3;i++){var fin=new THREE.Mesh(finGeo,orange);var holder=new THREE.Group();
+  fin.position.set(.72,-.75,-.06);holder.add(fin);holder.rotation.y=i*Math.PI*2/3;rocket.add(holder);}
+ // Bocal
+ var nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.42,.62,.55,32),dark);nozzle.position.y=-2.3;rocket.add(nozzle);
+ // Chama em camadas
+ function flameMesh(r,h,color,op){var m=new THREE.Mesh(new THREE.ConeGeometry(r,h,32,1,true),
+   new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+   m.rotation.x=Math.PI;m.position.y=-2.55-h/2;return m;}
+ var flameOuter=flameMesh(.62,2.3,0xff5800,.55),flameMid=flameMesh(.42,1.8,0xffa51f,.75),flameCore=flameMesh(.22,1.25,0xfff0a6,.95);
+ rocket.add(flameOuter,flameMid,flameCore);
+ rocket.rotation.z=-.62;
+ var rig=new THREE.Group();rig.add(rocket);scene.add(rig);
+
+ // Anel orbital
+ var ring=new THREE.Mesh(new THREE.TorusGeometry(3.35,.022,10,140),
+   new THREE.MeshBasicMaterial({color:0xffb879,transparent:true,opacity:.5}));
+ ring.rotation.set(1.15,0,-.5);scene.add(ring);
+ var satellite=new THREE.Mesh(new THREE.SphereGeometry(.11,16,12),new THREE.MeshBasicMaterial({color:0xffd38b}));scene.add(satellite);
+
+ // Estrelas
+ function makePoints(n,size,color,spread){var g=new THREE.BufferGeometry();var pos=new Float32Array(n*3);
+  for(var i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*spread;pos[i*3+1]=(Math.random()-.5)*spread*.8;pos[i*3+2]=-2-Math.random()*3;}
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  return new THREE.Points(g,new THREE.PointsMaterial({color:color,size:size,transparent:true,opacity:.85}));}
+ scene.add(makePoints(180,.045,0xffe0aa,13));
+
+ // Particulas da exaustao
+ var pCount=260,pGeo=new THREE.BufferGeometry(),pPos=new Float32Array(pCount*3),pVel=[];
+ for(var j=0;j<pCount;j++){pPos[j*3]=0;pPos[j*3+1]=-99;pPos[j*3+2]=0;pVel.push({life:Math.random()});}
+ pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+ var particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xffa040,size:.09,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));
+ scene.add(particles);
+
+ var mx=0,my=0,tx=0,ty=0;
  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
-  tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5);});
- hero.addEventListener('pointerleave',function(){rocket.style.transform='';rocket.style.animation='';});
+   tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
+ hero.addEventListener('pointerleave',function(){tx=0;ty=0;});
+
+ function resize(){var w=hero.clientWidth+20,h=hero.clientHeight+60;
+   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ resize();window.addEventListener('resize',resize);
+
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var visible=true;
+ if('IntersectionObserver' in window){new IntersectionObserver(function(en){visible=en[0].isIntersecting;}).observe(hero);}
+ var clock=new THREE.Clock();
+ function frame(){
+   requestAnimationFrame(frame);
+   if(!visible)return;
+   var t=clock.getElapsedTime();
+   mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+   // Giro 3D continuo + decolagem/flutuacao com profundidade
+   rocket.rotation.y=t*.85;
+   var bob=Math.sin(t*1.5)*.28, surge=Math.max(0,Math.sin(t*.75))*.35;
+   rig.position.y=bob+surge-.15;
+   rig.position.x=Math.sin(t*.9)*.16+mx*.7;
+   rig.rotation.x=my*.35+Math.sin(t*1.1)*.05;
+   rig.rotation.y=mx*.5;
+   var s=1+Math.sin(t*1.5)*.025;rig.scale.set(s,s,s);
+   var flick=1+Math.sin(t*22)*.10+Math.sin(t*37)*.07+surge*.55;
+   flameOuter.scale.set(1,flick,1);flameMid.scale.set(1,flick*1.05,1);flameCore.scale.set(1,flick*1.1,1);
+   flameOuter.position.y=-2.55-1.15*flick;flameMid.position.y=-2.55-.9*flick*1.05;flameCore.position.y=-2.55-.625*flick*1.1;
+   flameLight.position.set(rig.position.x-1.5,rig.position.y-3.2,2);
+   flameLight.intensity=1.8+surge*2+Math.sin(t*25)*.35;
+   ring.rotation.z=t*.22;
+   satellite.position.set(Math.cos(t*.7)*3.35,Math.sin(t*.7)*1.45,Math.sin(t*.7)*1.2);
+   // Particulas saindo da chama (diagonal, oposto a decolagem)
+   for(var i=0;i<pCount;i++){var v=pVel[i];v.life+=.016;
+     if(v.life>1){v.life=0;v.x=rig.position.x-1.35+(Math.random()-.5)*.5;v.y=rig.position.y-3.1+(Math.random()-.5)*.4;v.z=(Math.random()-.5)*.6;
+       v.vx=-.025-Math.random()*.035;v.vy=-.045-Math.random()*.05;}
+     v.x+=v.vx;v.y+=v.vy;
+     pPos[i*3]=v.x;pPos[i*3+1]=v.y;pPos[i*3+2]=v.z;}
+   pGeo.attributes.position.needsUpdate=true;
+   renderer.render(scene,camera);
+ }
+ if(reduced){rocket.rotation.y=.6;renderer.render(scene,camera);}
+ else frame();
 })();
 </script>
 </body>
