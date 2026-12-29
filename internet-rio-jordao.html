@@ -578,7 +578,7 @@ html{scroll-padding-top:100px}.topbar{background:#11253f}.topbar .icon{color:#ff
 <form class="coverage-form" data-reveal="" id="coverage-form">
 <div id="bairro-opcoes" hidden>
 <label for="bairro-lista">Onde você quer instalar a internet?</label>
-<select id="bairro-lista" name="bairro-lista" aria-describedby="bairro-ajuda"><option value="">Selecione seu bairro</option><option>Antônio Cassimiro</option><option>Dom Avelar</option><option>José e Maria</option><option>Mandacaru</option><option>Mandacaru I</option><option>Mandacaru II</option><option>Parque Mandacaru</option><option>Santa Luzia</option><option>São Joaquim</option><option>São Jorge</option><option>Terra do Sul</option><option>Vila Eulália</option><option value="outro" selected>Outro bairro</option></select>
+<select id="bairro-lista" name="bairro-lista" aria-describedby="bairro-ajuda"><option value="">Selecione seu bairro</option><option>Antônio Cassimiro</option><option>Areia Branca</option><option>Cacheado</option><option>Dom Avelar</option><option>Fernando Idalino Bezerra</option><option>Henrique Leite</option><option>Jardim Amazonas</option><option>Jardim Maravilha</option><option>Jardim São Paulo</option><option>João de Deus</option><option>José e Maria</option><option>Loteamento das Esmeraldas</option><option>Loteamento Joavana</option><option>Loteamento Recife</option><option>Mandacaru</option><option>Mandacaru I</option><option>Mandacaru II</option><option>Nova Vida</option><option>Novo Tempo</option><option>Ouro Preto</option><option>Padre Cícero</option><option>Parque Cassimiro</option><option>Parque Mandacaru</option><option>Parque Petrolina</option><option>Pedra Linda</option><option>Pedro Raimundo</option><option>Portal da Cidade</option><option>Projeto N11</option><option selected>Rio Jordão</option><option>Santa Luzia</option><option>São Gonçalo</option><option>São Joaquim</option><option>São Jorge</option><option>Sol Nascente</option><option>Terra do Sul</option><option>Topázio</option><option>Vila Débora</option><option>Vila Esperança</option><option>Vila Eulália</option><option>Vila Nova</option><option>Vila Rotary</option><option value="outro">Outro bairro</option></select>
 <p id="bairro-ajuda">Não encontrou seu bairro? Escolha “Outro bairro”. A equipe confirma a disponibilidade por endereço.</p>
 </div>
 <div id="bairro-manual"><label for="bairro">Digite seu bairro</label>
@@ -778,7 +778,7 @@ html{scroll-padding-top:100px}.topbar{background:#11253f}.topbar .icon{color:#ff
  toggle.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);toggle.focus();}});document.addEventListener('click',e=>{if(!e.target.closest('.header'))setMenu(false);});window.addEventListener('resize',()=>{if(innerWidth>1000)setMenu(false);});
  document.getElementById('year').textContent=new Date().getFullYear();
  const field=document.getElementById('bairro');
- const picker=document.getElementById('bairro-lista');if(picker.value==='outro'&&!field.value)field.value="Rio Jordão";
+ const picker=document.getElementById('bairro-lista');
  const customArea=document.getElementById('bairro-manual');
  function syncArea(){
    const custom=picker.value==='outro';
